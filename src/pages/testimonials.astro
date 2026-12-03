@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import TestimonialCard from "@/components/TestimonialCard.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import { photos } from "@/data/photos";
+
+const testimonials = await getCollection("testimonials");
+---
+
+<BaseLayout title="Testimonials" description="What our clients say about ARSO Events.">
+  <PageHero title="What our clients say" image={photos.velvetEntrance} imageAlt="Velvet-draped entrance glowing with lanterns" crumbs={[{ label: "Testimonials" }]} />
+  <section class="bg-maroon-800">
+    <div class="container-site section">
+      <ul class="mx-auto max-w-5xl gap-6 md:columns-2">
+        {testimonials.map((t) => <li class="mb-6 break-inside-avoid"><TestimonialCard {...t.data} /></li>)}
+      </ul>
+    </div>
+  </section>
+  <CtaBand title="Let us create your story next" />
+</BaseLayout>

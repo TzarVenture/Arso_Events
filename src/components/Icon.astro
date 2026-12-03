@@ -1,0 +1,30 @@
+---
+// Inlines an SVG icon at build time. No icon JavaScript reaches the browser.
+// Custom icons (src/assets/icons/<name>.svg) take priority over Phosphor Light.
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+  label?: string; // set only when the icon carries meaning on its own
+}
+const { name, size = 24, class: className = "", label } = Astro.props;
+
+const custom = import.meta.glob<string>("/src/assets/icons/*.svg", { query: "?raw", import: "default" });
+const phosphor = import.meta.glob<string>("/node_modules/@phosphor-icons/core/assets/light/*.svg", {
+  query: "?raw",
+  import: "default",
+});
+
+const loader =
+  custom[`/src/assets/icons/${name}.svg`] ??
+  phosphor[`/node_modules/@phosphor-icons/core/assets/light/${name}-light.svg`];
+if (!loader) throw new Error(`Icon not found: ${name}`);
+
+const raw = await loader();
+const a11y = label ? `role="img" aria-label="${label}"` : `aria-hidden="true" focusable="false"`;
+const svg = raw
+  .replace(/\s(width|height)="[^"]*"/g, "")
+  .replace("<svg", `<svg width="${size}" height="${size}" fill="currentColor" class="${className}" ${a11y}`);
+---
+
+<Fragment set:html={svg} />

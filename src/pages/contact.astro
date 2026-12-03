@@ -1,0 +1,279 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import Icon from "@/components/Icon.astro";
+import MapEmbed from "@/components/MapEmbed.astro";
+import { budgets, contact, eventTypes, map, whatsappHref } from "@/data/site";
+import { photos } from "@/data/photos";
+
+const field =
+  "mt-2 block w-full min-h-12 rounded-sm border border-ivory-200 bg-white px-4 text-ink transition-colors hover:border-gold-500 focus:border-maroon-600 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-maroon-600 aria-[invalid=true]:border-maroon-600";
+const label = "block text-sm font-medium text-ink";
+const err = "field-error mt-1.5 hidden text-sm text-maroon-600";
+const a = contact.address;
+const today = new Date().toISOString().slice(0, 10);
+---
+
+<BaseLayout title="Contact" description="Call, WhatsApp or send an enquiry to ARSO Events, Digha, Airoli, Navi Mumbai.">
+  <PageHero
+    title="Let's plan your celebration"
+    intro="Simply get in touch. Tell us what you are planning and we will get back to you shortly."
+    image={photos.rooftopLounge}
+    imageAlt="Rooftop lounge styled for a day event"
+    crumbs={[{ label: "Contact" }]}
+  />
+
+  <section class="bg-ivory-50">
+    <div class="container-site section grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <!-- Details -->
+      <div class="lg:col-span-4">
+        <h2 class="text-display mt-4 text-4xl text-maroon-600">We'd love to hear from you</h2>
+        <ul class="mt-10 divide-y divide-ivory-200 border-y border-ivory-200">
+          <li class="py-5">
+            <span class="eyebrow block text-xs text-ink-muted">Call</span>
+            {
+              contact.phones.map((p) => (
+                <a href={`tel:${p.tel}`} class="mt-1 flex min-h-11 items-center gap-3 text-lg text-ink hover:text-maroon-600">
+                  <Icon name="phone" size={20} class="text-gold-700" /> {p.label}
+                </a>
+              ))
+            }
+          </li>
+          <li class="py-5">
+            <span class="eyebrow block text-xs text-ink-muted">WhatsApp</span>
+            <a href={whatsappHref} target="_blank" rel="noopener" class="mt-1 flex min-h-11 items-center gap-3 text-lg text-ink hover:text-maroon-600">
+              <Icon name="whatsapp-logo" size={20} class="text-gold-700" /> +91 93217 64749 <span class="text-base text-ink-muted">(chat)</span>
+            </a>
+          </li>
+          <li class="py-5">
+            <span class="eyebrow block text-xs text-ink-muted">Email</span>
+            <a href={`mailto:${contact.email}`} class="mt-1 flex min-h-11 items-center gap-3 text-lg text-ink hover:text-maroon-600">
+              <Icon name="envelope" size={20} class="text-gold-700" /> {contact.email}
+            </a>
+            <a href={`mailto:${contact.personalEmail}`} class="flex min-h-11 items-center gap-3 break-all text-lg text-ink hover:text-maroon-600">
+              <Icon name="envelope-simple" size={20} class="shrink-0 text-gold-700" /> {contact.personalEmail}
+            </a>
+          </li>
+          <li class="py-5">
+            <span class="eyebrow block text-xs text-ink-muted">Office</span>
+            <div class="mt-2 flex gap-3 text-lg">
+              <Icon name="map-pin" size={20} class="mt-1 shrink-0 text-gold-700" />
+              <address class="not-italic">{a.locality},<br />{a.city}, {a.region} {a.postalCode}</address>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Form -->
+      <div class="lg:col-span-8">
+        <form id="enquiry" class="rounded-md border border-ivory-200 bg-ivory-100 p-6 sm:p-10" method="post" action="/api/enquiry/" novalidate>
+          <h2 class="text-display text-4xl text-maroon-600">Send an enquiry</h2>
+          <p class="mt-2 text-ink-muted">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+
+          <div class="mt-8 grid gap-6 sm:grid-cols-2">
+            <div>
+              <label for="name" class={label}>Your name *</label>
+              <input id="name" name="name" autocomplete="name" required minlength="2" class={field} aria-describedby="name-error" />
+              <p id="name-error" class={err}></p>
+            </div>
+            <div>
+              <label for="phone" class={label}>Phone *</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required class={field} aria-describedby="phone-hint phone-error" />
+              <p id="phone-hint" class="mt-1.5 text-sm text-ink-muted">We will call or WhatsApp you on this number.</p>
+              <p id="phone-error" class={err}></p>
+            </div>
+            <div>
+              <label for="email" class={label}>Email <span class="font-normal text-ink-muted">(optional)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" class={field} aria-describedby="email-error" />
+              <p id="email-error" class={err}></p>
+            </div>
+            <div>
+              <label for="eventType" class={label}>Event type *</label>
+              <select id="eventType" name="eventType" required class={field} aria-describedby="eventType-error">
+                <option value="" disabled selected>Choose an event</option>
+                {eventTypes.map((t) => <option value={t}>{t}</option>)}
+              </select>
+              <p id="eventType-error" class={err}></p>
+            </div>
+            <div>
+              <label for="date" class={label}>Event date <span class="font-normal text-ink-muted">(optional)</span></label>
+              <input id="date" name="date" type="date" min={today} class={field} />
+            </div>
+            <div>
+              <label for="guests" class={label}>Number of guests <span class="font-normal text-ink-muted">(approx.)</span></label>
+              <input id="guests" name="guests" type="number" min="1" inputmode="numeric" class={field} aria-describedby="guests-error" />
+              <p id="guests-error" class={err}></p>
+            </div>
+            <div>
+              <label for="budget" class={label}>Budget <span class="font-normal text-ink-muted">(optional)</span></label>
+              <select id="budget" name="budget" class={field}>
+                <option value="">Prefer not to say</option>
+                {budgets.map((b) => <option value={b}>{b}</option>)}
+              </select>
+            </div>
+            <div>
+              <label for="venue" class={label}>Venue or city <span class="font-normal text-ink-muted">(optional)</span></label>
+              <input id="venue" name="venue" autocomplete="address-level2" class={field} />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="message" class={label}>Tell us about your event <span class="font-normal text-ink-muted">(optional)</span></label>
+              <textarea id="message" name="message" rows="4" maxlength="2000" class={`${field} py-3`}></textarea>
+            </div>
+            <div class="absolute -left-[9999px]" aria-hidden="true">
+              <label>Leave this empty<input name="company" tabindex="-1" autocomplete="off" /></label>
+            </div>
+            <input type="hidden" name="startedAt" value="" />
+          </div>
+
+          <p id="form-status" role="status" aria-live="polite" class="mt-6 hidden rounded-sm border p-4"></p>
+
+          <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <button type="submit" class="btn btn-primary min-w-48">
+              <span data-label>Send enquiry</span>
+            </button>
+            <p class="text-sm text-ink-muted">Or <a href={whatsappHref} target="_blank" rel="noopener" class="text-maroon-600 underline underline-offset-4">message us on WhatsApp</a>.</p>
+          </div>
+        </form>
+
+        <!-- Success state (replaces the form) -->
+        <div id="enquiry-success" class="hidden rounded-md border border-gold-500/50 bg-ivory-100 p-8 text-center sm:p-12" tabindex="-1">
+          <Icon name="check-circle" size={48} class="mx-auto text-gold-700" />
+          <h2 class="text-display mt-6 text-4xl text-maroon-600">Thank you, we have your enquiry</h2>
+          <p class="mx-auto mt-4 max-w-[46ch] text-ink-muted">Our team will call you shortly. If it is urgent, message us on WhatsApp and we will reply right away.</p>
+          <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn-primary mt-8"><Icon name="whatsapp-logo" size={18} /> Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="bg-ivory-100">
+    <div class="container-site pb-16 lg:pb-24">
+      <div class="grid overflow-hidden rounded-md border border-ivory-200 lg:grid-cols-12">
+        <MapEmbed class="aspect-[4/3] lg:col-span-8 lg:aspect-auto lg:min-h-[440px]" />
+        <div class="flex flex-col justify-center bg-maroon-800 p-8 text-ivory-50 lg:col-span-4 lg:p-10">
+          <h2 class="text-display mt-4 text-4xl">Airoli, Navi Mumbai</h2>
+          <address class="mt-4 not-italic text-ivory-muted">{a.locality},<br />{a.city}, {a.region} {a.postalCode}</address>
+          <a href={map.directions} target="_blank" rel="noopener" class="btn btn-outline-dark mt-8 self-start">
+            <Icon name="navigation-arrow" size={18} /> Get directions
+          </a>
+          <p class="mt-4 text-sm text-ivory-muted">Please call ahead to book a meeting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById("enquiry") as HTMLFormElement;
+  const status = document.getElementById("form-status")!;
+  const success = document.getElementById("enquiry-success")!;
+  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  (form.elements.namedItem("startedAt") as HTMLInputElement).value = String(Date.now());
+
+  // Draft: keep what was typed if the visitor leaves and comes back. Stored only in this browser.
+  const DRAFT_KEY = "arso-enquiry-draft";
+  const SKIP = new Set(["startedAt", "company"]);
+  const draftFields = () =>
+    Array.from(form.querySelectorAll<HTMLInputElement>("input[name], select[name], textarea[name]")).filter((el) => !SKIP.has(el.name));
+  try {
+    const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "null") as Record<string, string> | null;
+    if (saved) draftFields().forEach((el) => { if (saved[el.name]) el.value = saved[el.name]!; });
+  } catch {}
+  form.addEventListener("input", () => {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(Object.fromEntries(draftFields().map((el) => [el.name, el.value]))));
+    } catch {}
+  });
+
+  // Prefill event type from ?type= (service pages link here).
+  const wanted = new URLSearchParams(location.search).get("type")?.toLowerCase();
+  if (wanted) {
+    const select = form.elements.namedItem("eventType") as HTMLSelectElement;
+    const match = Array.from(select.options).find((o) => o.value && wanted.includes(o.value.toLowerCase().split(" ")[0]!));
+    if (match) select.value = match.value;
+  }
+
+  const messages: Record<string, (el: HTMLInputElement) => string> = {
+    name: () => "Please enter your name.",
+    phone: () => "Please enter a valid phone number, e.g. 98765 43210.",
+    email: () => "Please check the email address.",
+    eventType: () => "Please choose an event type.",
+    guests: () => "Please enter a number of guests above 0.",
+  };
+  const phoneOk = (v: string) => {
+    const s = v.replace(/[\s()-]/g, "");
+    return /^(\+?91)?[6-9]\d{9}$/.test(s) || /^\+\d{8,15}$/.test(s);
+  };
+
+  function showError(el: HTMLInputElement, msg: string | null) {
+    const out = document.getElementById(`${el.name}-error`);
+    el.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (out) {
+      out.textContent = msg ?? "";
+      out.classList.toggle("hidden", !msg);
+    }
+  }
+  function check(el: HTMLInputElement): boolean {
+    if (!(el.name in messages)) return true;
+    let ok = el.checkValidity();
+    if (ok && el.name === "phone") ok = phoneOk(el.value);
+    if (ok && el.name === "name") ok = el.value.trim().length >= 2;
+    showError(el, ok ? null : messages[el.name]!(el));
+    return ok;
+  }
+
+  // Validate on blur; clear the error as soon as the input becomes valid.
+  form.querySelectorAll<HTMLInputElement>("input, select").forEach((el) => {
+    el.addEventListener("blur", () => el.value !== "" && check(el));
+    el.addEventListener("input", () => el.getAttribute("aria-invalid") === "true" && check(el));
+    el.addEventListener("change", () => el.getAttribute("aria-invalid") === "true" && check(el));
+  });
+
+  function setStatus(msg: string | null) {
+    status.textContent = msg ?? "";
+    status.classList.toggle("hidden", !msg);
+    status.className = msg ? "mt-6 rounded-sm border border-maroon-600/40 bg-white p-4 text-maroon-600" : "hidden";
+  }
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    setStatus(null);
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement>("input[name], select[name]"));
+    const invalid = fields.filter((el) => !check(el));
+    if (invalid.length) {
+      invalid[0]!.focus();
+      return;
+    }
+    const label = submit.querySelector("[data-label]")!;
+    submit.disabled = true;
+    label.textContent = "Sending...";
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        try { localStorage.removeItem(DRAFT_KEY); } catch {}
+        form.hidden = true;
+        success.classList.remove("hidden");
+        success.focus();
+        return;
+      }
+      if (data.errors) {
+        for (const [name, msg] of Object.entries(data.errors as Record<string, string>)) {
+          const el = form.elements.namedItem(name) as HTMLInputElement | null;
+          if (el) showError(el, msg);
+        }
+      }
+      setStatus(data.message ?? "Your enquiry could not be sent. Please try again, or call or WhatsApp us.");
+    } catch {
+      setStatus("You seem to be offline. Please check your connection and try again, or call us.");
+    } finally {
+      submit.disabled = false;
+      label.textContent = "Send enquiry";
+    }
+  });
+</script>

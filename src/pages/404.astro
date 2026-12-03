@@ -1,0 +1,55 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Logo from "@/components/Logo.astro";
+import Icon from "@/components/Icon.astro";
+import ArchEdge from "@/components/ArchEdge.astro";
+import Photo from "@/components/Photo.astro";
+import { photos } from "@/data/photos";
+import { contact, whatsappHref } from "@/data/site";
+
+const links = [
+  { label: "Our services", href: "/services/" },
+  { label: "Event gallery", href: "/gallery/" },
+  { label: "About ARSO", href: "/about/" },
+  { label: "Client reviews", href: "/testimonials/" },
+];
+const primary = contact.phones[0]!;
+---
+
+<BaseLayout title="Page not found" description="This page could not be found. Explore ARSO Events services, gallery or get in touch.">
+  <section class="relative isolate flex min-h-[80svh] items-center overflow-hidden bg-maroon-900 text-ivory-50">
+    <Photo src={photos.eveningVenue} alt="" width={1920} ratio={16 / 9} eager class="absolute inset-0 -z-20 h-full w-full" />
+    <div class="scrim-flat absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="container-site flex flex-col items-center pb-32 pt-36 text-center">
+      <Logo variant="icon" height={96} eager class="h-16 sm:h-20" />
+      <p class="mt-8 font-display text-2xl italic text-gold-400">Error 404</p>
+      <h1 class="text-display mt-3 max-w-3xl text-[2.75rem] sm:text-6xl">This page has moved, or never existed</h1>
+      <p class="mt-6 max-w-[48ch] text-lg text-ivory-muted">Let's get you back to the celebration. Head home, or tell us what you were looking for.</p>
+      <div class="mt-10 flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
+        <a href="/" class="btn btn-primary">Go to home</a>
+        <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn-outline-dark"><Icon name="whatsapp-logo" size={18} /> Ask on WhatsApp</a>
+      </div>
+    </div>
+    <ArchEdge />
+  </section>
+
+  <section class="bg-ivory-50">
+    <div class="container-site py-16 lg:py-20">
+      <ul class="mx-auto grid max-w-4xl gap-px overflow-hidden rounded-md border border-gold-500/30 bg-gold-500/30 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          links.map((l) => (
+            <li class="bg-ivory-50">
+              <a href={l.href} class="group flex min-h-16 items-center justify-between gap-3 px-6 py-5 font-display text-xl text-maroon-600 hover:bg-ivory-100">
+                {l.label}
+                <Icon name="arrow-right" size={18} class="text-gold-700 transition-transform group-hover:translate-x-1" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-10 text-center text-ink-muted">
+        Or call us on <a href={`tel:${primary.tel}`} class="text-maroon-600 underline decoration-gold-500 underline-offset-4">{primary.label}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

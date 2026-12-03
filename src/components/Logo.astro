@@ -1,0 +1,30 @@
+---
+// Official client logos (Images/official-logo), trimmed, with transparent backgrounds.
+// - full: monogram + ARSO EVENTS (header, footer)
+// - icon: monogram only (hero, favicon)
+import { Image } from "astro:assets";
+import full from "@/assets/brand/logo-full.png";
+import icon from "@/assets/brand/logo-icon.png";
+
+interface Props {
+  variant?: "full" | "icon";
+  height: number; // rendered height in CSS px (largest breakpoint)
+  class?: string;
+  eager?: boolean;
+}
+const { variant = "full", height, class: className = "", eager = false } = Astro.props;
+const src = variant === "full" ? full : icon;
+const width = Math.round((src.width / src.height) * height);
+---
+
+<Image
+  src={src}
+  alt="ARSO Events"
+  width={width}
+  height={height}
+  densities={[1, 2]}
+  format="webp"
+  quality={90}
+  loading={eager ? "eager" : "lazy"}
+  class:list={["block w-auto", className]}
+/>

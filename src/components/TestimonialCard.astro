@@ -1,0 +1,51 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  name: string;
+  eventType: string;
+  quote: string;
+  rating?: number;
+  date?: Date;
+  source?: string;
+  clamp?: boolean; // shorten long reviews with a "Read more" toggle
+}
+const { name, eventType, quote, rating, date, source, clamp = false } = Astro.props;
+const long = clamp && quote.length > 260;
+const meta = [eventType, source, date?.toLocaleDateString("en-IN", { month: "short", year: "numeric" })].filter(Boolean).join(" · ");
+const initials = name.split(" ").map((w) => w[0]).slice(0, 2).join("");
+---
+
+<figure class="flex h-full flex-col rounded-md border border-gold-400/25 bg-maroon-700/60 p-7 sm:p-8">
+  <div class="flex items-center justify-between gap-4">
+    <Icon name="quotes" size={32} class="text-gold-400" />
+    {
+      rating && (
+        <span class="flex gap-0.5 text-gold-400" role="img" aria-label={`Rated ${rating} out of 5`}>
+          {Array.from({ length: rating }).map(() => <Icon name="star" size={16} />)}
+        </span>
+      )
+    }
+  </div>
+  <blockquote class="mt-5 font-display text-xl leading-snug text-ivory-50 sm:text-[1.375rem]">
+    {
+      long ? (
+        <details class="group">
+          <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <span class="group-open:hidden">{quote.slice(0, quote.lastIndexOf(" ", 240))}…</span>
+            <span class="mt-3 block font-body text-xs uppercase tracking-[0.16em] text-gold-400 group-open:hidden">Read full review</span>
+          </summary>
+          <p>{quote}</p>
+        </details>
+      ) : (
+        <p>{quote}</p>
+      )
+    }
+  </blockquote>
+  <figcaption class="mt-auto flex items-center gap-4 border-t border-gold-400/15 pt-6">
+    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-sm border border-gold-400/40 font-display text-lg text-gold-400" aria-hidden="true">{initials}</span>
+    <span>
+      <span class="block font-medium text-ivory-50">{name}</span>
+      <span class="block text-sm text-gold-400">{meta}</span>
+    </span>
+  </figcaption>
+</figure>

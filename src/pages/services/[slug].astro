@@ -1,0 +1,88 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import ServiceCard from "@/components/ServiceCard.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import Icon from "@/components/Icon.astro";
+import Photo from "@/components/Photo.astro";
+import { whatsappHref } from "@/data/site";
+
+export async function getStaticPaths() {
+  const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+  return services.map((s) => ({ params: { slug: s.id }, props: { service: s, all: services } }));
+}
+const { service, all } = Astro.props;
+const { Content } = await render(service);
+const d = service.data;
+
+const albums = (await getCollection("albums")).filter((a) => a.data.eventType === d.category);
+const photos = albums.flatMap((a) => a.data.photos).slice(0, 6);
+const related = all.filter((s) => s.id !== service.id && s.data.category === d.category).slice(0, 3);
+const others = related.length >= 3 ? related : [...related, ...all.filter((s) => s.id !== service.id && !related.includes(s))].slice(0, 3);
+---
+
+<BaseLayout title={d.title} description={d.summary}>
+  <PageHero title={d.title} intro={d.summary} image={d.cover} imageAlt={d.coverAlt} crumbs={[{ label: "Services", href: "/services/" }, { label: d.title }]} />
+
+  <section class="bg-ivory-50">
+    <div class="container-site section grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-7" data-reveal>
+        <div class="mt-6 max-w-[62ch] space-y-5 text-lg text-ink-muted [&_p:first-child]:font-display [&_p:first-child]:text-[1.75rem] [&_p:first-child]:leading-snug [&_p:first-child]:text-maroon-600">
+          <Content />
+        </div>
+        <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+          <a href={`/contact/?type=${encodeURIComponent(d.title)}`} class="btn btn-primary">Enquire about {d.title.toLowerCase()}</a>
+          <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn-outline-light"><Icon name="whatsapp-logo" size={18} /> WhatsApp us</a>
+        </div>
+      </div>
+      <aside class="lg:col-span-5" data-reveal>
+        <div class="rounded-md border border-ivory-200 bg-ivory-100 p-8 lg:p-10">
+          <h2 class="text-display text-3xl text-maroon-600">What we take care of</h2>
+          <ul class="mt-6 divide-y divide-ivory-200">
+            {
+              d.includes.map((item) => (
+                <li class="flex items-start gap-3 py-3.5">
+                  <Icon name="check" size={20} class="mt-0.5 shrink-0 text-gold-700" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {
+    photos.length > 0 && (
+      <section class="bg-ivory-100">
+        <div class="container-site section">
+          <SectionHeading title="A glimpse of our work" />
+          <ul class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-3">
+            {photos.map((p) => (
+              <li class="overflow-hidden rounded-md">
+                <Photo src={p.src} alt={p.alt} width={560} ratio={1} class="w-full" sizes="(min-width:1024px) 33vw, 50vw" />
+              </li>
+            ))}
+          </ul>
+          <div class="mt-12 text-center">
+            <a href="/gallery/" class="btn btn-outline-light">View full gallery</a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="bg-ivory-50">
+    <div class="container-site section">
+      <SectionHeading title="Other services" />
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {others.map((s) => <li><ServiceCard title={s.data.title} summary={s.data.summary} cover={s.data.cover} coverAlt={s.data.coverAlt} href={`/services/${s.id}/`} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

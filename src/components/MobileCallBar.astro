@@ -1,0 +1,19 @@
+---
+// Phones only: fixed Call + WhatsApp bar. Most enquiries arrive by phone or WhatsApp.
+import { contact, whatsappHref } from "@/data/site";
+import Icon from "./Icon.astro";
+const primary = contact.phones[0]!;
+---
+
+<nav
+  class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-px border-t border-gold-400/30 bg-gold-400/30 sm:hidden"
+  style="padding-bottom: env(safe-area-inset-bottom);"
+  aria-label="Quick contact"
+>
+  <a href={`tel:${primary.tel}`} class="flex min-h-14 items-center justify-center gap-2.5 bg-maroon-800 text-ivory-50 active:bg-maroon-700">
+    <Icon name="phone" size={20} class="text-gold-400" /> Call us
+  </a>
+  <a href={whatsappHref} target="_blank" rel="noopener" class="flex min-h-14 items-center justify-center gap-2.5 bg-gold-400 font-medium text-maroon-900 active:bg-gold-500">
+    <Icon name="whatsapp-logo" size={20} /> WhatsApp
+  </a>
+</nav>

@@ -1,0 +1,103 @@
+// Single source for business details. Items marked TODO wait for client data.
+
+export const site = {
+  name: "ARSO Events",
+  legalName: "ARSO EVENTS",
+  tagline: "Turning Dreams into Reality",
+  subline: "Because life should be celebrated!",
+  pillars: ["We Style.", "We Design.", "We Create."],
+  description:
+    "ARSO Events is a Navi Mumbai based event management firm. Weddings, corporate events and every celebration in between, designed around your taste and style.",
+  url: "https://www.arsoevents.com",
+};
+
+export const contact = {
+  phones: [
+    { label: "+91 93217 64749", tel: "+919321764749" },
+    { label: "+91 93728 01477", tel: "+919372801477" },
+  ],
+  whatsapp: "919321764749",
+  whatsappText: "Hello ARSO Events, I would like to plan an event.",
+  email: "info@arsoevents.com",
+  // Client wrote "@gmai.com"; corrected to gmail.com. Confirm with client before launch.
+  personalEmail: "arjunsureshsoni08@gmail.com",
+  address: {
+    locality: "Digha, Airoli",
+    city: "Navi Mumbai",
+    region: "Maharashtra",
+    postalCode: "400708",
+    country: "IN",
+  },
+};
+
+const mapQuery = encodeURIComponent("Digha, Airoli, Navi Mumbai, Maharashtra 400708");
+// TODO: replace with the client's exact Google Maps place link / pin when shared.
+export const map = {
+  embed: `https://www.google.com/maps?q=${mapQuery}&output=embed`,
+  directions: `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`,
+};
+
+export const whatsappHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappText)}`;
+
+export const socials: { name: "instagram" | "facebook" | "x"; label: string; href: string }[] = [
+  // TODO: real URLs from client. Entries with an empty href are not rendered.
+  { name: "instagram", label: "Instagram", href: "https://www.instagram.com/a.r.s.o.events/" },
+  { name: "facebook", label: "Facebook", href: "" },
+  { name: "x", label: "X (Twitter)", href: "" },
+];
+
+export const nav = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about/" },
+  { label: "Services", href: "/services/" },
+  { label: "Gallery", href: "/gallery/" },
+  { label: "Testimonials", href: "/testimonials/" },
+  { label: "Contact", href: "/contact/" },
+];
+
+// Enquiry form options (shared by the form and the API validation).
+export const eventTypes = [
+  "Wedding",
+  "Engagement",
+  "Haldi / Mehendi / Sangeet",
+  "Reception",
+  "Corporate event",
+  "Birthday",
+  "Baby shower",
+  "Anniversary",
+  "Festive / cultural event",
+  "Decor only",
+  "Other",
+] as const;
+
+export const budgets = [
+  "Under ₹2 lakh",
+  "₹2 – 5 lakh",
+  "₹5 – 10 lakh",
+  "₹10 – 25 lakh",
+  "Above ₹25 lakh",
+  "Not sure yet",
+] as const;
+
+// Client's own three-step promise: "understand your vision, develop it and execute it flawlessly".
+export const process = [
+  { step: "01", title: "Understand", text: "We listen first: your story, your taste, your guests and what this day means to you." },
+  { step: "02", title: "Develop", text: "We turn your vision into a design and a plan, and guide you through every decision along the way." },
+  { step: "03", title: "Execute", text: "Our team brings it to life and runs the day, so you and your family can simply celebrate." },
+];
+
+// What ARSO coordinates on an event. TODO: client to confirm this list.
+export const capabilities = [
+  "Venue styling & decor",
+  "Florals & stage design",
+  "Lighting & sound",
+  "Entertainment & artists",
+  "Photography & video",
+  "Invitations & hampers",
+  "Guest hospitality",
+  "Logistics & transport",
+  "Vendor management",
+  "Couple entries",
+  "Catering coordination",
+  "Event-day management",
+];

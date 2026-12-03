@@ -1,0 +1,44 @@
+[
+  {
+    "id": "aarti-wani",
+    "name": "Aarti Wani",
+    "eventType": "Wedding",
+    "rating": 5,
+    "date": "2025-12-03",
+    "featured": true,
+    "quote": "What a great experience it was to get our wedding planned and managed by the one & only ARSO EVENTS! Arjun was so helpful and skilled at his job! The decor was so mesmerising and we got what we actually wanted! Thank you, ARSO Events for making this day of our life to be a memorable one. We would highly recommend ARSO Events to anyone who is looking for something innovative and exceptional!"
+  },
+  {
+    "id": "saddu-nadaf",
+    "name": "Saddu Nadaf",
+    "eventType": "Wedding",
+    "rating": 5,
+    "date": "2026-03-09",
+    "featured": true,
+    "quote": "The day we started the discussion regarding wedding plans, we knew ARSO EVENTS will be our planner! They handled every event in such a professional manner. They have a very good team and co-ordination among them is the best! Now that our event is complete, we are lucky that we found them!"
+  },
+  {
+    "id": "gaurav-shinde",
+    "name": "Gaurav Shinde",
+    "eventType": "Ganpati Festival",
+    "rating": 5,
+    "source": "Google review",
+    "featured": true,
+    "quote": "Thank you to the entire team for making our Ganpati festival celebration so special! The decoration, lighting, sound system and overall arrangements were excellent. Your team's dedication and professionalism made the event a wonderful experience for everyone. We truly appreciate your hard work and look forward to working with you again. Ganpati Bappa Morya!"
+  },
+  {
+    "id": "mayur-wani",
+    "name": "Mayur Wani",
+    "eventType": "Wedding",
+    "rating": 5,
+    "featured": false,
+    "quote": "ARSO EVENTS!! The perfect place to go to for all your wedding needs at a single stop. The most important thing about this event company is, they will make your wedding like it is one of their own family member's wedding. They have very good options for all things according to your budget and for all the necessary things the quality isn't compromised at all. The owner of the company Mr Arjun is very creative and extremely hardworking. Their team works in a very co-operative manner. They take care of every small little thing and are very active through all the event. Kudos to Team ARSO Events!! Keep up the good work. Bas aise hi 'Dil se Kaam Kiya Karo'. Looking forward for all the future functions in family through you only."
+  },
+  {
+    "id": "bahadur-bisht",
+    "name": "Bahadur Bisht",
+    "eventType": "Navratri Festival",
+    "featured": false,
+    "quote": "Thank you for your excellent event management services during the Navratri festival. The decoration, lighting, music, and Garba-Dandiya arrangements were wonderful. Your team ARSO EVENTS was professional, cooperative, and well-organized throughout the celebration. We truly appreciate your hard work and dedication. We look forward to working with you again for future events. Happy Navratri!"
+  }
+]

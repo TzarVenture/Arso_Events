@@ -1,0 +1,136 @@
+---
+import { contact, nav } from "@/data/site";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+
+interface Props {
+  overlay?: boolean; // transparent over a full-bleed hero until the page scrolls
+}
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+const primary = contact.phones[0]!;
+---
+
+<header
+  class:list={[
+    "site-header inset-x-0 top-0 z-40 transition-[background-color,border-color] duration-300",
+    overlay ? "fixed border-b border-transparent" : "sticky bg-maroon-900 border-b border-gold-400/15",
+  ]}
+  data-overlay={overlay ? "" : undefined}
+>
+  <div class="container-site flex h-[76px] items-center justify-between gap-6 lg:h-[88px]">
+    <a href="/" class="shrink-0" aria-label="ARSO Events, home">
+      <Logo variant="full" height={52} eager class="h-11 lg:h-[52px]" />
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-9">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                class="nav-link relative py-2 text-[0.8125rem] uppercase tracking-[0.16em] text-ivory-50 transition-colors hover:text-gold-400 aria-[current=page]:text-gold-400"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={`tel:${primary.tel}`} class="hidden xl:inline-flex items-center gap-2 px-3 text-sm text-ivory-50 hover:text-gold-400">
+        <Icon name="phone" size={18} class="text-gold-400" />
+        {primary.label}
+      </a>
+      <a href="/contact/" class="btn btn-primary hidden sm:inline-flex">Enquire now</a>
+      <button
+        type="button"
+        class="lg:hidden inline-flex h-11 w-11 items-center justify-center text-ivory-50"
+        aria-controls="mobile-nav"
+        aria-expanded="false"
+        data-nav-open
+      >
+        <Icon name="list" size={28} />
+        <span class="sr-only">Open menu</span>
+      </button>
+    </div>
+  </div>
+
+  <dialog id="mobile-nav" class="mobile-nav m-0 h-dvh max-h-none w-full max-w-none bg-maroon-900 p-0 text-ivory-50">
+    <div class="flex h-full flex-col">
+      <div class="container-site flex h-[76px] items-center justify-between">
+        <Logo variant="full" height={44} class="h-11" />
+        <button type="button" class="inline-flex h-11 w-11 items-center justify-center" data-nav-close>
+          <Icon name="x" size={28} />
+          <span class="sr-only">Close menu</span>
+        </button>
+      </div>
+      <nav aria-label="Mobile" class="container-site flex-1 overflow-y-auto pt-6">
+        <ul class="border-t border-gold-400/15">
+          {
+            nav.map((item, i) => (
+              <li class="mobile-nav-item border-b border-gold-400/15" style={`--i:${i}`}>
+                <a
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  class="flex items-center justify-between py-4 font-display text-[1.75rem] hover:text-gold-400 aria-[current=page]:text-gold-400"
+                >
+                  {item.label}
+                  <Icon name="arrow-right" size={20} class="text-gold-400" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div style={`--i:${nav.length}`} class="mobile-nav-item container-site grid gap-3 pb-[max(24px,env(safe-area-inset-bottom))] pt-6">
+        <a href="/contact/" class="btn btn-primary w-full">Enquire now</a>
+        <a href={`tel:${primary.tel}`} class="btn btn-outline-dark w-full"><Icon name="phone" size={18} /> Call {primary.label}</a>
+      </div>
+    </div>
+  </dialog>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header");
+  if (header?.hasAttribute("data-overlay")) {
+    const update = () => header.classList.toggle("is-solid", window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  }
+
+  // Native <dialog>: focus trap, Esc to close and focus restore come built in.
+  const dialog = document.getElementById("mobile-nav") as HTMLDialogElement | null;
+  const openBtn = document.querySelector<HTMLButtonElement>("[data-nav-open]");
+  openBtn?.addEventListener("click", () => {
+    dialog?.showModal();
+    openBtn.setAttribute("aria-expanded", "true");
+    document.documentElement.style.overflow = "hidden";
+  });
+  // Animated close: play the exit, then close the dialog. Esc is routed through the same path.
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function closeNav() {
+    if (!dialog?.open || dialog.classList.contains("is-closing")) return;
+    if (reduce.matches) return dialog.close();
+    dialog.classList.add("is-closing");
+    const done = (e: AnimationEvent) => {
+      if (e.target !== dialog) return; // ignore the links finishing first
+      dialog.removeEventListener("animationend", done);
+      dialog.classList.remove("is-closing");
+      dialog.close();
+    };
+    dialog.addEventListener("animationend", done);
+  }
+  document.querySelector("[data-nav-close]")?.addEventListener("click", closeNav);
+  dialog?.addEventListener("cancel", (e) => { e.preventDefault(); closeNav(); });
+  dialog?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { if (a.getAttribute("href")?.startsWith("#")) closeNav(); }));
+  dialog?.addEventListener("close", () => {
+    openBtn?.setAttribute("aria-expanded", "false");
+    document.documentElement.style.overflow = "";
+  });
+</script>

@@ -1,0 +1,11 @@
+---
+// Gold lines for a .wave-top section: one along the masked edge, a fainter one just inside it.
+// Uses the same curve as the mask in global.css (.wave-top).
+const wave = "M0 34C240 2 480 2 720 34S1200 78 1440 50";
+const echo = "M0 52C240 20 480 20 720 52S1200 96 1440 68";
+---
+
+<svg class="pointer-events-none absolute inset-x-0 top-0 z-10 block h-[var(--wave-h)] w-full overflow-visible" viewBox="0 0 1440 94" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d={wave} fill="none" stroke="var(--color-gold-400)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+  <path d={echo} fill="none" stroke="var(--color-gold-400)" stroke-opacity="0.35" stroke-width="1" vector-effect="non-scaling-stroke" />
+</svg>

@@ -1,0 +1,20 @@
+---
+// Hero bottom edge: a soft wave, like draped event fabric, outlined in gold
+// with a fainter second gold line following above it. Stretches with the screen width.
+interface Props { class?: string }
+const { class: className = "text-ivory-50" } = Astro.props;
+const wave = "M0 62C240 94 480 94 720 62S1200 18 1440 46";
+const echo = "M0 46C240 78 480 78 720 46S1200 2 1440 30";
+---
+
+<svg
+  class:list={["pointer-events-none absolute inset-x-0 -bottom-[2px] z-10 block h-12 w-full sm:h-16 lg:h-24", className]}
+  viewBox="0 0 1440 94"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={echo} fill="none" stroke="var(--color-gold-400)" stroke-opacity="0.35" stroke-width="1" vector-effect="non-scaling-stroke" />
+  <path d={`${wave}V96H0Z`} fill="currentColor" />
+  <path d={wave} fill="none" stroke="var(--color-gold-400)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+</svg>

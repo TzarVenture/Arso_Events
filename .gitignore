@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Raw client material (originals contain EXIF/GPS). The site uses optimised copies in src/assets.
+Images/
+.vercel/
+.claude/
+
+# Internal project notes, kept local only
+docs/

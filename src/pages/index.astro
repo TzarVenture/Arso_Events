@@ -1,0 +1,250 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import ServiceCard from "@/components/ServiceCard.astro";
+import TestimonialCard from "@/components/TestimonialCard.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import Icon from "@/components/Icon.astro";
+import Logo from "@/components/Logo.astro";
+import Photo from "@/components/Photo.astro";
+import ArchEdge from "@/components/ArchEdge.astro";
+import { capabilities, process, site, whatsappHref } from "@/data/site";
+import { photos } from "@/data/photos";
+import { heroSlides } from "@/data/hero";
+
+const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+const featured = services.filter((s) => s.data.featured).slice(0, 6);
+// Home mosaic: 4 tiles (1 large, 2 small, 1 wide). Order is curated; first is the large tile.
+const mosaicOrder = ["waterfront-weddings", "reception-stages", "boho-rooftop-mehendi", "travel-themed-wedding"];
+const allAlbums = await getCollection("albums");
+const albums = [
+  ...mosaicOrder.map((id) => allAlbums.find((a) => a.id === id)).filter((a) => a !== undefined),
+  ...allAlbums.filter((a) => a.data.featured && !mosaicOrder.includes(a.id)),
+].slice(0, 4);
+const testimonials = (await getCollection("testimonials")).filter((t) => t.data.featured).slice(0, 3);
+
+const pillars = [
+  { title: "We Style", icon: "drape", text: "Curating the look and feel of your celebration around your taste." },
+  { title: "We Design", icon: "mandap-plan", text: "Shaping every detail, from the stage to the smallest table setting." },
+  { title: "We Create", icon: "diya", text: "Bringing it all to life, on time and exactly as imagined." },
+];
+---
+
+<BaseLayout overlayHeader>
+  <!-- HERO: full-bleed slideshow under a maroon scrim, monogram + headline -->
+  <section class="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-maroon-900 text-ivory-50" aria-label="Introduction">
+    <div class="absolute inset-0 -z-20" data-hero-slides>
+      {
+        heroSlides.map((s, i) => (
+          <div class:list={["hero-slide absolute inset-0", i === 0 ? "opacity-100" : "opacity-0"]} aria-hidden={i === 0 ? undefined : "true"}>
+            <Photo src={s.mobile} alt={i === 0 ? s.alt : ""} width={768} ratio={9 / 16} sizes="100vw" eager={i === 0} class="h-full w-full sm:hidden" />
+            <Photo src={s.desktop} alt={i === 0 ? s.alt : ""} width={1920} ratio={16 / 9} eager={i === 0} class="hidden h-full w-full sm:block" />
+          </div>
+        ))
+      }
+    </div>
+    <div class="scrim-hero absolute inset-0 -z-10" aria-hidden="true"></div>
+
+    <div class="hero-intro container-site flex flex-col items-center pb-36 pt-32 lg:pb-44 text-center lg:pt-36">
+      <div class="hero-mark"><Logo variant="icon" height={128} eager class="h-20 sm:h-24 lg:h-32" /></div>
+      <p class="hero-fade eyebrow mt-8 text-gold-400" style="--d:.5s">Event management · Navi Mumbai</p>
+      <h1 class="text-display mt-5 text-[3rem] sm:text-7xl lg:text-[6.5rem]">
+        <span class="hero-line"><span style="--d:.7s">Turning Dreams</span></span><span class="hero-line"><span class="italic text-gold-400" style="--d:.85s">into Reality</span></span>
+      </h1>
+      <p style="--d:1.15s" class="hero-fade mt-6 font-display text-xl italic text-ivory-muted lg:text-2xl">{site.subline}</p>
+      <div class="hero-fade mt-10 flex w-full flex-col gap-4 sm:w-auto sm:flex-row" style="--d:1.3s">
+        <a href="/contact/" class="btn btn-primary">Plan your event</a>
+        <a href="/gallery/" class="btn btn-outline-dark">View our work</a>
+      </div>
+    </div>
+
+    <a href="#intro" class="absolute bottom-20 lg:bottom-28 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.6875rem] uppercase tracking-[0.2em] text-ivory-muted hover:text-gold-400 sm:flex">
+      Scroll <Icon name="caret-down" size={18} />
+    </a>
+
+    <div class="hero-dots absolute bottom-16 lg:bottom-28 right-5 flex gap-2 sm:right-8" aria-hidden="true" data-hero-dots>
+      {heroSlides.map((_, i) => <span class:list={["hero-dot", i === 0 && "is-active"]}><span></span></span>)}
+    </div>
+    <ArchEdge />
+  </section>
+
+  <!-- INTRO: statement + image pair -->
+  <section id="intro" class="bg-ivory-50">
+    <div class="container-site section grid items-center gap-14 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6" data-reveal>
+        <h2 class="text-display mt-5 text-[2.25rem] text-maroon-600 lg:text-[3.5rem]">
+          Every celebration, designed around <em class="text-gold-700">you</em>.
+        </h2>
+        <div class="mt-8 max-w-[56ch] space-y-4 text-lg text-ink-muted">
+          <p>
+            ARSO Events is a Navi Mumbai based event management firm, run by a team of artists from the city. Every
+            celebration is designed and coordinated by our team and created exclusively for your personal taste and style.
+          </p>
+          <p>We guide you through the many details and decisions, and make the planning as joyful as the celebration itself.</p>
+        </div>
+        <a href="/about/" class="btn btn-outline-light mt-10">Our story</a>
+      </div>
+      <div class="relative lg:col-span-6" data-reveal>
+        <div class="grid grid-cols-5 gap-4">
+          <div class="frame-inset col-span-3 self-start overflow-hidden rounded-md"><Photo src={photos.coupleCanopy} alt="Couple under a red floral canopy at their wedding" width={520} ratio={3 / 4} class="block w-full" sizes="(min-width:1024px) 30vw, 60vw" /></div>
+          <div class="col-span-2 flex flex-col gap-4 pt-16">
+            <Photo src={photos.coupleMehendi} alt="Couple in a close moment, bride with mehendi" width={360} ratio={3 / 4} class="w-full rounded-md" sizes="(min-width:1024px) 20vw, 40vw" />
+            <div class="rounded-md border border-gold-500/40 p-5 text-center">
+              <p class="font-display text-2xl leading-tight text-maroon-600">We make your event stand out from the rest.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="bg-maroon-800 text-ivory-50">
+    <div class="container-site py-16 lg:py-20">
+      <ul class="grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-gold-400/20" data-reveal>
+        {
+          pillars.map((p) => (
+            <li class="text-center md:px-10">
+              <span class="inline-flex h-24 w-24 items-center justify-center rounded-sm border border-gold-400/50 text-gold-400">
+                <Icon name={p.icon} size={48} />
+              </span>
+              <h3 class="text-display mt-5 text-4xl">{p.title}.</h3>
+              <p class="mx-auto mt-3 max-w-[30ch] text-ivory-muted">{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="bg-ivory-100">
+    <div class="container-site section">
+      <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+        <SectionHeading title="Celebrations of every kind" align="left" />
+        <a href="/services/" class="btn btn-outline-light shrink-0">All services</a>
+      </div>
+      <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          featured.map((s, i) => (
+            <li data-reveal>
+              <ServiceCard title={s.data.title} summary={s.data.summary} cover={s.data.cover} coverAlt={s.data.coverAlt} href={`/services/${s.id}/`} index={i + 1} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="bg-ivory-50">
+    <div class="container-site section grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-5" data-reveal>
+        <SectionHeading title="Your vision, executed flawlessly" align="left" />
+        <p class="mt-8 max-w-[46ch] text-lg text-ink-muted">
+          Our goal is to understand your vision, develop it and execute it flawlessly, so you can be fully present for
+          every moment.
+        </p>
+        <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn-primary mt-10">
+          <Icon name="whatsapp-logo" size={18} /> Start on WhatsApp
+        </a>
+      </div>
+      <ol class="lg:col-span-7">
+        {
+          process.map((p) => (
+            <li class="grid grid-cols-[auto_1fr] gap-6 border-t border-ivory-200 py-8 last:border-b" data-reveal>
+              <span class="text-display text-5xl text-gold-500 lg:text-6xl">{p.step}</span>
+              <div>
+                <h3 class="text-display text-3xl text-maroon-600">{p.title}</h3>
+                <p class="mt-2 text-ink-muted">{p.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="bg-maroon-900 text-ivory-50">
+    <div class="container-site section">
+      <SectionHeading title="Everything your event needs" tone="dark" />
+      <ul class="mt-14 grid grid-cols-1 border-t border-gold-400/15 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          capabilities.map((c) => (
+            <li class="flex items-center gap-3 border-b border-gold-400/15 py-5 sm:px-4">
+              <span class="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-400" aria-hidden="true" />
+              {c}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- GALLERY PREVIEW: asymmetric mosaic -->
+  <section class="bg-ivory-50">
+    <div class="container-site section">
+      <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+        <SectionHeading title="Moments we have created" align="left" />
+        <a href="/gallery/" class="btn btn-outline-light shrink-0">View gallery</a>
+      </div>
+      <ul class="mt-14 grid auto-rows-[220px] grid-cols-2 gap-4 lg:auto-rows-[260px] lg:grid-cols-4">
+        {
+          albums.map((a, i) => (
+            <li class:list={[i === 0 ? "col-span-2 row-span-2" : "", i === 3 ? "col-span-2" : ""]}>
+              <a href={`/gallery/${a.id}/`} class="group relative block h-full overflow-hidden rounded-md">
+                <div class="zoom-wrap h-full">
+                  <Photo src={a.data.cover} alt={a.data.title} width={i === 0 ? 1000 : 600} ratio={1} class="h-full w-full" sizes="(min-width:1024px) 50vw, 100vw" />
+                </div>
+                <div class="scrim-bottom absolute inset-0 opacity-80 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+                <span class="text-display absolute bottom-4 left-5 right-5 text-2xl text-ivory-50">{a.data.title}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  {
+    testimonials.length > 0 && (
+      <section class="bg-maroon-800">
+        <div class="container-site section">
+          <SectionHeading title="What our clients say" tone="dark" />
+          <ul class="mt-14 grid gap-6 lg:grid-cols-3">
+            {testimonials.map((t) => (
+              <li data-reveal>
+                <TestimonialCard {...t.data} clamp />
+              </li>
+            ))}
+          </ul>
+          <div class="mt-12 text-center">
+            <a href="/testimonials/" class="btn btn-outline-dark">Read more reviews</a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand />
+</BaseLayout>
+
+<script>
+  // Hero crossfade. Skipped entirely when the user prefers reduced motion.
+  const wrap = document.querySelector("[data-hero-slides]");
+  const slides = wrap ? (Array.from(wrap.children) as HTMLElement[]) : [];
+  if (slides.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let i = 0;
+    const dots = Array.from(document.querySelectorAll("[data-hero-dots] > span"));
+    setInterval(() => {
+      slides[i]!.classList.replace("opacity-100", "opacity-0");
+      dots[i]?.classList.remove("is-active");
+      i = (i + 1) % slides.length;
+      slides[i]!.classList.replace("opacity-0", "opacity-100");
+      dots[i]?.classList.add("is-active");
+    }, 7000);
+  }
+</script>

@@ -1,0 +1,105 @@
+---
+import { getImage } from "astro:assets";
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import Icon from "@/components/Icon.astro";
+
+export async function getStaticPaths() {
+  const albums = await getCollection("albums");
+  return albums.map((a) => ({ params: { slug: a.id }, props: { album: a, all: albums } }));
+}
+const { album, all } = Astro.props;
+const labels = { wedding: "Weddings", corporate: "Corporate", celebration: "Celebrations" } as const;
+
+// Thumbnail + full-size version of each photo, keeping its natural aspect ratio (needed by the lightbox).
+const photos = await Promise.all(
+  album.data.photos.map(async (p) => {
+    const remote = typeof p.src === "string";
+    const thumb = await getImage({ src: p.src, width: 800, format: "webp", ...(remote ? { inferSize: true } : {}) });
+    const full = await getImage({ src: p.src, width: 2000, format: "webp", ...(remote ? { inferSize: true } : {}) });
+    return { alt: p.alt, thumb, full };
+  }),
+);
+const idx = all.findIndex((a) => a.id === album.id);
+const next = all[(idx + 1) % all.length]!;
+---
+
+<BaseLayout title={album.data.title} description={`${album.data.title}: photos from an ARSO Events celebration.`}>
+  <PageHero
+    eyebrow={labels[album.data.eventType]}
+    title={album.data.title}
+    intro={album.data.venue}
+    image={album.data.cover}
+    imageAlt={album.data.title}
+    crumbs={[{ label: "Gallery", href: "/gallery/" }, { label: album.data.title }]}
+  />
+
+  <section class="bg-ivory-50">
+    <div class="container-site section">
+      <ul id="album" class="columns-1 gap-4 sm:columns-2 lg:columns-3">
+        {
+          photos.map((p) => (
+            <li class="mb-4 break-inside-avoid">
+              <a
+                href={p.full.src}
+                data-pswp-width={p.full.attributes.width}
+                data-pswp-height={p.full.attributes.height}
+                class="group block overflow-hidden rounded-md"
+              >
+                <span class="zoom-wrap block">
+                  <img
+                    src={p.thumb.src}
+                    width={p.thumb.attributes.width}
+                    height={p.thumb.attributes.height}
+                    alt={p.alt}
+                    loading="lazy"
+                    decoding="async"
+                    class="w-full"
+                  />
+                </span>
+                <span class="sr-only">Open photo in full screen</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-16 flex flex-col items-center justify-between gap-6 border-t border-ivory-200 pt-10 sm:flex-row">
+        <a href="/gallery/" class="inline-flex min-h-11 items-center gap-2 text-sm uppercase tracking-[0.14em] text-maroon-600 hover:text-gold-700">
+          <Icon name="arrow-left" size={18} /> All albums
+        </a>
+        {
+          next.id !== album.id && (
+            <a href={`/gallery/${next.id}/`} class="group text-right">
+              <span class="eyebrow block text-gold-700">Next album</span>
+              <span class="text-display inline-flex items-center gap-2 text-2xl text-maroon-600">
+                {next.data.title} <Icon name="arrow-right" size={20} class="transition-transform group-hover:translate-x-1" />
+              </span>
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<script>
+  import PhotoSwipeLightbox from "photoswipe/lightbox";
+  import "photoswipe/style.css";
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: "#album",
+    children: "a",
+    bgOpacity: 0.95,
+    pswpModule: () => import("photoswipe"),
+  });
+  lightbox.init();
+</script>
+
+<style is:global>
+  .pswp { --pswp-bg: #2e0508; --pswp-icon-color: #faf6ee; --pswp-icon-color-secondary: #2e0508; }
+</style>

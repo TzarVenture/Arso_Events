@@ -1,0 +1,76 @@
+---
+import "@/styles/global.css";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import WhatsAppButton from "@/components/WhatsAppButton.astro";
+import MobileCallBar from "@/components/MobileCallBar.astro";
+import { contact, site } from "@/data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  overlayHeader?: boolean;
+}
+const { title, description = site.description, overlayHeader = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Event Management in Navi Mumbai`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "EventPlanner",
+  name: site.legalName,
+  url: site.url,
+  telephone: contact.phones[0]?.tel,
+  email: contact.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: `${contact.address.locality}, ${contact.address.city}`,
+    addressRegion: contact.address.region,
+    postalCode: contact.address.postalCode,
+    addressCountry: contact.address.country,
+  },
+};
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#2e0508" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="on-light pb-[calc(3.5rem+env(safe-area-inset-bottom))] sm:pb-0">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn btn-primary">Skip to content</a>
+    <Header overlay={overlayHeader} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppButton />
+    <MobileCallBar />
+    <script>
+      const els = document.querySelectorAll<HTMLElement>("[data-reveal]");
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              io.unobserve(e.target);
+            }
+          }),
+        { rootMargin: "0px 0px -10% 0px" },
+      );
+      els.forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

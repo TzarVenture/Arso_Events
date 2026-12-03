@@ -1,0 +1,66 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/PageHero.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import ServiceCard from "@/components/ServiceCard.astro";
+import CtaBand from "@/components/CtaBand.astro";
+import { capabilities } from "@/data/site";
+import { photos } from "@/data/photos";
+
+const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+const groups = [
+  { key: "wedding", eyebrow: "Weddings", title: "Every function of your wedding" },
+  { key: "corporate", eyebrow: "Corporate", title: "Events for business" },
+  { key: "celebration", eyebrow: "Celebrations", title: "Every other reason to celebrate" },
+] as const;
+let n = 0;
+---
+
+<BaseLayout title="Services" description="Weddings, pre-wedding functions, receptions, corporate events, birthdays, baby showers and decor by ARSO Events, Navi Mumbai.">
+  <PageHero
+    title="All types of events, one team"
+    intro="Let it be anything, we will be there to make it special and grand for you."
+    image={photos.reception}
+    imageAlt="Peach-lit stage with draped curtains and floral arches"
+    crumbs={[{ label: "Services" }]}
+  />
+
+  {
+    groups.map((g, gi) => {
+      const items = services.filter((s) => s.data.category === g.key);
+      return (
+        <section class={gi % 2 === 0 ? "bg-ivory-50" : "bg-ivory-100"}>
+          <div class="container-site section">
+            <SectionHeading title={g.title} align="left" />
+            <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((s) => (
+                <li data-reveal>
+                  <ServiceCard title={s.data.title} summary={s.data.summary} cover={s.data.cover} coverAlt={s.data.coverAlt} href={`/services/${s.id}/`} index={++n} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <section class="bg-maroon-900 text-ivory-50">
+    <div class="container-site section">
+      <SectionHeading title="Everything your event needs" tone="dark" />
+      <ul class="mt-14 grid grid-cols-1 border-t border-gold-400/15 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          capabilities.map((c) => (
+            <li class="flex items-center gap-3 border-b border-gold-400/15 py-5 sm:px-4">
+              <span class="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-400" aria-hidden="true" />
+              {c}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Have something else in mind?" text="Whatever the occasion, tell us what you are planning and we will design it around you." />
+</BaseLayout>

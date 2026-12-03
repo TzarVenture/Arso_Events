@@ -1,0 +1,19 @@
+---
+import { map } from "@/data/site";
+interface Props {
+  class?: string;
+  title?: string;
+}
+const { class: className = "", title = "ARSO Events location: Digha, Airoli, Navi Mumbai" } = Astro.props;
+---
+
+<div class:list={["relative overflow-hidden bg-maroon-700", className]}>
+  <iframe
+    src={map.embed}
+    title={title}
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    class="absolute inset-0 h-full w-full border-0 [filter:grayscale(0.35)_sepia(0.15)]"
+    allowfullscreen
+  ></iframe>
+</div>

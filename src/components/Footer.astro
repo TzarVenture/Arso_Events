@@ -1,0 +1,92 @@
+---
+import { contact, map, nav, site, socials } from "@/data/site";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import MapEmbed from "./MapEmbed.astro";
+
+const liveSocials = socials.filter((s) => s.href);
+const socialIcon = { instagram: "instagram-logo", facebook: "facebook-logo", x: "x-logo" } as const;
+const year = new Date().getFullYear();
+const a = contact.address;
+---
+
+<footer class="bg-maroon-900 text-ivory-muted">
+  <div class="container-site grid gap-12 py-16 lg:grid-cols-12 lg:gap-10 lg:py-24">
+    <div class="lg:col-span-4">
+      <Logo variant="full" height={64} class="h-14 lg:h-16" />
+      <p class="mt-6 max-w-xs font-display text-xl italic text-ivory-50">{site.subline}</p>
+      <p class="mt-3 max-w-xs text-sm">We Style. We Design. We Create. Event management from Navi Mumbai.</p>
+      {
+        liveSocials.length > 0 && (
+          <ul class="mt-6 flex gap-3">
+            {liveSocials.map((s) => (
+              <li>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-gold-400/30 text-gold-400 transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-maroon-900"
+                >
+                  <Icon name={socialIcon[s.name]} size={20} label={s.label} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+
+    <div class="lg:col-span-2">
+      <h2 class="eyebrow font-body text-gold-400">Explore</h2>
+      <ul class="mt-3 grid grid-cols-2 gap-x-6 lg:mt-5 lg:grid-cols-1 lg:gap-y-2">
+        {nav.map((item) => <li><a href={item.href} class="inline-flex min-h-11 items-center hover:text-gold-400 lg:min-h-0 lg:py-1">{item.label}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="lg:col-span-3">
+      <h2 class="eyebrow font-body text-gold-400">Contact</h2>
+      <ul class="mt-3 space-y-1 lg:mt-5">
+        {
+          contact.phones.map((p) => (
+            <li>
+              <a href={`tel:${p.tel}`} class="inline-flex min-h-11 items-center gap-3 hover:text-gold-400">
+                <Icon name="phone" size={20} class="text-gold-400" />
+                {p.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={`mailto:${contact.email}`} class="inline-flex min-h-11 items-center gap-3 hover:text-gold-400">
+            <Icon name="envelope" size={20} class="text-gold-400" />
+            {contact.email}
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${contact.personalEmail}`} class="inline-flex min-h-11 items-center gap-3 break-all hover:text-gold-400">
+            <Icon name="envelope-simple" size={20} class="shrink-0 text-gold-400" />
+            {contact.personalEmail}
+          </a>
+        </li>
+        <li class="flex gap-3">
+          <Icon name="map-pin" size={20} class="mt-0.5 shrink-0 text-gold-400" />
+          <address class="not-italic">{a.locality},<br />{a.city}, {a.region} {a.postalCode}</address>
+        </li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-3">
+      <h2 class="eyebrow font-body text-gold-400">Find us</h2>
+      <MapEmbed class="mt-5 aspect-[4/3] w-full rounded-md border border-gold-400/20" />
+      <a href={map.directions} target="_blank" rel="noopener" class="mt-2 inline-flex min-h-11 items-center gap-2 text-sm uppercase tracking-[0.12em] text-gold-400 hover:text-ivory-50">
+        Get directions <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </div>
+  <div class="border-t border-gold-400/15">
+    <div class="container-site flex flex-col gap-2 py-6 text-sm sm:flex-row sm:justify-between">
+      <p>&copy; {year} {site.legalName}. All rights reserved.</p>
+      <p>Airoli, Navi Mumbai</p>
+    </div>
+  </div>
+</footer>

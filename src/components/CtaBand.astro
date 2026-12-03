@@ -1,0 +1,32 @@
+---
+import { contact, whatsappHref } from "@/data/site";
+import { photos } from "@/data/photos";
+import Icon from "./Icon.astro";
+import Photo from "./Photo.astro";
+import WaveTop from "./WaveTop.astro";
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = "Planning your wedding and not sure where to start?",
+  text = "Plan your big day with us and make memories for a lifetime. Whatever the occasion, we will be there to make it special and grand for you.",
+} = Astro.props;
+const primary = contact.phones[0]!;
+---
+
+<section class="wave-top relative isolate z-[1] overflow-hidden bg-maroon-800 text-ivory-50">
+  <WaveTop />
+  <Photo src={photos.eveningVenue} alt="" width={1920} ratio={16 / 7} class="absolute inset-0 -z-20 h-full w-full" />
+  <div class="scrim-flat absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="container-site section text-center" data-reveal>
+    <h2 class="text-display mx-auto mt-5 max-w-3xl text-[2.25rem] lg:text-6xl">{title}</h2>
+    <p class="mx-auto mt-6 max-w-[56ch] text-lg text-ivory-muted">{text}</p>
+    <div class="mt-10 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center">
+      <a href="/contact/" class="btn btn-primary">Plan your event</a>
+      <a href={`tel:${primary.tel}`} class="btn btn-outline-dark"><Icon name="phone" size={18} /> Call {primary.label}</a>
+      <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn-outline-dark"><Icon name="whatsapp-logo" size={18} /> WhatsApp</a>
+    </div>
+  </div>
+</section>
