@@ -225,3 +225,7 @@
 }
 @media (min-width: 640px) { .wave-top { --wave-h: 64px; } }
 @media (min-width: 1024px) { .wave-top { --wave-h: 96px; } }
+
+/* Heroes with a wave edge can end on a fractional pixel; the following section overlaps by 2px
+   so no hairline of the hero colour shows on high-density screens. */
+section:has(> .wave-edge) + * { position: relative; margin-top: -2px; }

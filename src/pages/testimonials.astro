@@ -4,19 +4,81 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHero from "@/components/PageHero.astro";
 import TestimonialCard from "@/components/TestimonialCard.astro";
 import CtaBand from "@/components/CtaBand.astro";
+import Icon from "@/components/Icon.astro";
 import { photos } from "@/data/photos";
+import { whatsappHref } from "@/data/site";
 
-const testimonials = await getCollection("testimonials");
+const all = await getCollection("testimonials");
+// Lead with the first featured review as a pull quote; the rest follow as cards.
+const lead = all.find((t) => t.data.featured) ?? all[0];
+const rest = all.filter((t) => t !== lead);
+
+// Real figures only, computed from the reviews themselves.
+const rated = all.filter((t) => t.data.rating);
+const average = rated.length ? rated.reduce((sum, t) => sum + t.data.rating!, 0) / rated.length : null;
+const leadMeta = lead
+  ? [lead.data.eventType, lead.data.date?.toLocaleDateString("en-IN", { month: "long", year: "numeric" })].filter(Boolean).join(", ")
+  : "";
 ---
 
-<BaseLayout title="Testimonials" description="What our clients say about ARSO Events.">
+<BaseLayout title="Testimonials" description="Reviews from families and organisers who celebrated with ARSO Events, Navi Mumbai.">
   <PageHero title="What our clients say" image={photos.velvetEntrance} imageAlt="Velvet-draped entrance glowing with lanterns" crumbs={[{ label: "Testimonials" }]} />
-  <section class="bg-maroon-800">
-    <div class="container-site section">
-      <ul class="mx-auto max-w-5xl gap-6 md:columns-2">
-        {testimonials.map((t) => <li class="mb-6 break-inside-avoid"><TestimonialCard {...t.data} /></li>)}
-      </ul>
+
+  <section class="bg-ivory-50">
+    <div class="container-site section grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <!-- Summary: sticky on desktop, a compact band on phones -->
+      <aside class="lg:col-span-4">
+        <div class="lg:sticky lg:top-28">
+          {
+            average && (
+              <div class="flex items-end gap-4 lg:block">
+                <p class="text-display text-7xl leading-none text-maroon-600 lg:text-8xl">{average.toFixed(1)}</p>
+                <div class="pb-1 lg:mt-4 lg:pb-0">
+                  <span class="flex gap-1 text-gold-500" role="img" aria-label={`Average rating ${average.toFixed(1)} out of 5`}>
+                    {Array.from({ length: Math.round(average) }).map(() => <Icon name="star" size={18} />)}
+                  </span>
+                  <p class="mt-2 text-sm text-ink-muted">Average of {rated.length} rated reviews</p>
+                </div>
+              </div>
+            )
+          }
+          <p class="mt-8 max-w-[38ch] text-lg text-ink-muted">
+            {all.length} reviews from weddings, Ganpati and Navratri celebrations, published as our clients wrote them.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <a href="/contact/" class="btn btn-primary">Plan your event</a>
+            <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn-outline-light"><Icon name="whatsapp-logo" size={18} /> Ask us on WhatsApp</a>
+          </div>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-8">
+        {
+          lead && (
+            <figure class="relative border-l-2 border-gold-500 pl-6 sm:pl-10">
+              <Icon name="quotes" size={48} class="text-gold-500" />
+              <blockquote class="text-display mt-4 text-[1.625rem] leading-[1.25] text-maroon-600 sm:text-[2rem] lg:text-[2.375rem]">
+                <p>{lead.data.quote}</p>
+              </blockquote>
+              <figcaption class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span class="font-medium text-ink">{lead.data.name}</span>
+                <span class="text-ink-muted">{leadMeta}</span>
+                {lead.data.rating && (
+                  <span class="flex gap-0.5 text-gold-500" role="img" aria-label={`Rated ${lead.data.rating} out of 5`}>
+                    {Array.from({ length: lead.data.rating }).map(() => <Icon name="star" size={14} />)}
+                  </span>
+                )}
+              </figcaption>
+            </figure>
+          )
+        }
+
+        <ul class="mt-16 gap-6 md:columns-2">
+          {rest.map((t) => <li class="mb-6 break-inside-avoid"><TestimonialCard {...t.data} tone="light" /></li>)}
+        </ul>
+      </div>
     </div>
   </section>
+
   <CtaBand title="Let us create your story next" />
 </BaseLayout>
