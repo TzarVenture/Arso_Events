@@ -39,9 +39,10 @@ export const map = {
 
 export const whatsappHref = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappText)}`;
 
-export const socials: { name: "instagram" | "facebook" | "x"; label: string; href: string }[] = [
+export const socials: { name: "instagram" | "facebook" | "x" | "linkedin"; label: string; href: string }[] = [
   // TODO: real URLs from client. Entries with an empty href are not rendered.
   { name: "instagram", label: "Instagram", href: "https://www.instagram.com/a.r.s.o.events/" },
+  { name: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/arso-events-451bb6401/" },
   { name: "facebook", label: "Facebook", href: "" },
   { name: "x", label: "X (Twitter)", href: "" },
 ];
