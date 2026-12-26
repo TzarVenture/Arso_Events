@@ -2,9 +2,11 @@
 title: Weddings
 summary: Your big day, designed and coordinated end to end, from the first idea to the final farewell.
 category: wedding
-cover: ../../assets/photos/couple-red-floral-canopy.jpg
-coverAlt: Couple under a red floral canopy at their wedding
+cover: ../../assets/photos/couple-seated-rituals.jpg
+banner: ../../assets/photos/entrance-red-floral-gate.jpg
+coverAlt: Couple seated for the wedding rituals in the mandap
 includes: [Complete wedding planning, Mandap and stage design, Venue styling and florals, Vendor coordination, Guest hospitality, Event-day management]
+albums: [wedding-ceremony, mandap-decor, wedding-stage]
 order: 1
 featured: true
 ---

@@ -128,7 +128,8 @@
 
   /* Single-hue maroon scrims for text over photos. */
   /* Radial centre keeps the headline readable over busy decor photos. */
-  .scrim-hero { background: radial-gradient(ellipse 60% 55% at 50% 50%, rgb(46 5 8 / 0.55), rgb(46 5 8 / 0) 100%), linear-gradient(to bottom, rgb(46 5 8 / 0.6) 0%, rgb(46 5 8 / 0.42) 45%, rgb(46 5 8 / 0.88) 100%); }
+  /* Light enough to show the photo; a soft pool of maroon behind the text keeps it readable. */
+  .scrim-hero { background: radial-gradient(ellipse 70% 42% at 50% 50%, rgb(46 5 8 / 0.62), rgb(46 5 8 / 0.4) 55%, rgb(46 5 8 / 0) 100%), linear-gradient(to bottom, rgb(46 5 8 / 0.42) 0%, rgb(46 5 8 / 0.2) 40%, rgb(46 5 8 / 0.5) 100%); }
   .scrim-bottom { background: linear-gradient(to top, rgb(46 5 8 / 0.9) 0%, rgb(46 5 8 / 0.25) 55%, rgb(46 5 8 / 0) 100%); }
   .scrim-flat { background: rgb(46 5 8 / 0.72); }
 
@@ -163,7 +164,13 @@
 }
 
 /* ---------- Hero motion: one orchestrated entrance, slow drift, slide progress ---------- */
-.hero-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+/* One line at every width: the size follows the viewport. */
+.hero-intro { text-shadow: 0 1px 14px rgb(46 5 8 / 0.55); }
+.hero-intro .btn-primary { text-shadow: none; }
+/* Paler gold than elsewhere: the brand gold is too close in tone to the lit photos. */
+.hero-intro .text-gold-400, .hero-intro .btn-outline-dark:not(:hover) { color: #f0d99a; }
+.hero-title { font-size: clamp(1.25rem, 8vw, 6.25rem); }
+.hero-line { display: inline-block; vertical-align: top; overflow: hidden; padding: 0 0.06em 0.12em; margin-inline: -0.06em; }
 .hero-line > span { display: inline-block; }
 .hero-dot { position: relative; display: block; width: 2.25rem; height: 2px; background: rgb(244 236 222 / 0.25); overflow: hidden; }
 .hero-dot > span { position: absolute; inset: 0; background: var(--color-gold-400); transform: scaleX(0); transform-origin: left; }
@@ -229,3 +236,15 @@
 /* Heroes with a wave edge can end on a fractional pixel; the following section overlaps by 2px
    so no hairline of the hero colour shows on high-density screens. */
 section:has(> .wave-edge) + * { position: relative; margin-top: -2px; }
+
+/* ---------- Services list: hover preview ---------- */
+.service-preview { opacity: 0; }
+.service-preview.is-active { opacity: 1; }
+.service-row:hover .service-row-title, .service-row:focus-visible .service-row-title { color: var(--color-maroon-600); }
+@media (prefers-reduced-motion: no-preference) {
+  .service-preview { transition: opacity 500ms var(--ease-brand); }
+  .service-preview img { transform: scale(1.06); transition: transform 1200ms var(--ease-brand); }
+  .service-preview.is-active img { transform: scale(1); }
+  .service-row .service-row-title { transition: color 300ms, transform 400ms var(--ease-brand); }
+  @media (hover: hover) { .service-row:hover .service-row-title { transform: translateX(8px); } }
+}

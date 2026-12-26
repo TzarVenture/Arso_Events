@@ -60,7 +60,9 @@ export const nav = [
 export const eventTypes = [
   "Wedding",
   "Engagement",
-  "Haldi / Mehendi / Sangeet",
+  "Haldi",
+  "Mehendi",
+  "Sangeet",
   "Reception",
   "Corporate event",
   "Birthday",
@@ -87,18 +89,46 @@ export const process = [
   { step: "03", title: "Execute", text: "Our team brings it to life and runs the day, so you and your family can simply celebrate." },
 ];
 
-// What ARSO coordinates on an event. TODO: client to confirm this list.
-export const capabilities = [
-  "Venue styling & decor",
-  "Florals & stage design",
-  "Lighting & sound",
-  "Entertainment & artists",
-  "Photography & video",
-  "Invitations & hampers",
-  "Guest hospitality",
-  "Logistics & transport",
-  "Vendor management",
-  "Couple entries",
-  "Catering coordination",
-  "Event-day management",
-];
+// What ARSO coordinates on an event, in four groups. TODO: client to confirm this list.
+export const capabilityGroups = [
+  {
+    key: "look",
+    title: "The look",
+    icon: "drape",
+    items: [
+      { label: "Venue styling and decor", icon: "paint-brush" },
+      { label: "Florals and stage design", icon: "rose" },
+      { label: "Invitations and hampers", icon: "envelope-open" },
+    ],
+  },
+  {
+    key: "atmosphere",
+    title: "The atmosphere",
+    icon: "diya",
+    items: [
+      { label: "Lighting and sound", icon: "lamp-pendant" },
+      { label: "Entertainment and artists", icon: "microphone-stage" },
+      { label: "Couple entries", icon: "rings" },
+    ],
+  },
+  {
+    key: "guests",
+    title: "Your guests",
+    icon: "toran",
+    items: [
+      { label: "Guest hospitality", icon: "hand-heart" },
+      { label: "Catering coordination", icon: "fork-knife" },
+      { label: "Logistics and transport", icon: "car-profile" },
+    ],
+  },
+  {
+    key: "day",
+    title: "The day itself",
+    icon: "mandap-plan",
+    items: [
+      { label: "Event-day management", icon: "clipboard-text" },
+      { label: "Vendor management", icon: "handshake" },
+      { label: "Photography and video", icon: "camera" },
+    ],
+  },
+] as const;

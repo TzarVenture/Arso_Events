@@ -1,8 +1,8 @@
 ---
 title: Reception Stages
-eventType: wedding
+event: Reception
+order: 5
 cover: ../../assets/photos/white-gold-stage.jpg
-featured: true
 photos:
   - { src: "../../assets/photos/white-gold-stage.jpg", alt: "White and gold stage with fairy-light backdrop and floral frame" }
   - { src: "../../assets/photos/white-gold-stage-aisle.jpg", alt: "Reception stage seen from the aisle" }

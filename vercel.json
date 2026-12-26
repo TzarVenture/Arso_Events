@@ -4,9 +4,24 @@
   "redirects": [
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/home/", "destination": "/", "permanent": true },
     { "source": "/about-us", "destination": "/about/", "permanent": true },
+    { "source": "/about-us/", "destination": "/about/", "permanent": true },
     { "source": "/contact-us", "destination": "/contact/", "permanent": true },
+    { "source": "/contact-us/", "destination": "/contact/", "permanent": true },
     { "source": "/portfolio", "destination": "/gallery/", "permanent": true },
-    { "source": "/reviews", "destination": "/testimonials/", "permanent": true }
+    { "source": "/portfolio/", "destination": "/gallery/", "permanent": true },
+    { "source": "/reviews", "destination": "/testimonials/", "permanent": true },
+    { "source": "/reviews/", "destination": "/testimonials/", "permanent": true },
+    { "source": "/gallery/reception-stages", "destination": "/gallery/reception/", "permanent": true },
+    { "source": "/gallery/reception-stages/", "destination": "/gallery/reception/", "permanent": true },
+    { "source": "/gallery/travel-themed-wedding", "destination": "/gallery/sangeet/", "permanent": true },
+    { "source": "/gallery/travel-themed-wedding/", "destination": "/gallery/sangeet/", "permanent": true },
+    { "source": "/gallery/boho-rooftop-mehendi", "destination": "/gallery/haldi/", "permanent": true },
+    { "source": "/gallery/boho-rooftop-mehendi/", "destination": "/gallery/haldi/", "permanent": true },
+    { "source": "/gallery/festive-and-evening-events", "destination": "/gallery/navratri/", "permanent": true },
+    { "source": "/gallery/festive-and-evening-events/", "destination": "/gallery/navratri/", "permanent": true },
+    { "source": "/services/pre-wedding", "destination": "/services/", "permanent": true },
+    { "source": "/services/pre-wedding/", "destination": "/services/", "permanent": true }
   ]
 }

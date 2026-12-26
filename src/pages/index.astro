@@ -5,23 +5,23 @@ import SectionHeading from "@/components/SectionHeading.astro";
 import ServiceCard from "@/components/ServiceCard.astro";
 import TestimonialCard from "@/components/TestimonialCard.astro";
 import CtaBand from "@/components/CtaBand.astro";
+import Capabilities from "@/components/Capabilities.astro";
 import Icon from "@/components/Icon.astro";
 import Logo from "@/components/Logo.astro";
 import Photo from "@/components/Photo.astro";
 import ArchEdge from "@/components/ArchEdge.astro";
-import { capabilities, process, site, whatsappHref } from "@/data/site";
+import { process, site, whatsappHref } from "@/data/site";
 import { photos } from "@/data/photos";
 import { heroSlides } from "@/data/hero";
 
 const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
-const featured = services.filter((s) => s.data.featured).slice(0, 6);
+// The six wedding functions get a photo card each; everything else is listed below them.
+const functions = services.filter((s) => s.data.category === "wedding");
+const others = services.filter((s) => s.data.category !== "wedding");
 // Home mosaic: 4 tiles (1 large, 2 small, 1 wide). Order is curated; first is the large tile.
-const mosaicOrder = ["waterfront-weddings", "reception-stages", "boho-rooftop-mehendi", "travel-themed-wedding"];
+const mosaicOrder = ["wedding-ceremony", "haldi", "sangeet", "reception"];
 const allAlbums = await getCollection("albums");
-const albums = [
-  ...mosaicOrder.map((id) => allAlbums.find((a) => a.id === id)).filter((a) => a !== undefined),
-  ...allAlbums.filter((a) => a.data.featured && !mosaicOrder.includes(a.id)),
-].slice(0, 4);
+const albums = mosaicOrder.map((id) => allAlbums.find((a) => a.id === id)).filter((a) => a !== undefined);
 const testimonials = (await getCollection("testimonials")).filter((t) => t.data.featured).slice(0, 3);
 
 const pillars = [
@@ -33,7 +33,7 @@ const pillars = [
 
 <BaseLayout overlayHeader>
   <!-- HERO: full-bleed slideshow under a maroon scrim, monogram + headline -->
-  <section class="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-maroon-900 text-ivory-50" aria-label="Introduction">
+  <section class="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-maroon-900 text-ivory-50" aria-label="Introduction">
     <div class="absolute inset-0 -z-20" data-hero-slides>
       {
         heroSlides.map((s, i) => (
@@ -46,11 +46,11 @@ const pillars = [
     </div>
     <div class="scrim-hero absolute inset-0 -z-10" aria-hidden="true"></div>
 
-    <div class="hero-intro container-site flex flex-col items-center pb-36 pt-32 lg:pb-44 text-center lg:pt-36">
+    <div class="hero-intro container-site flex flex-col items-center py-28 text-center">
       <div class="hero-mark"><Logo variant="icon" height={128} eager class="h-20 sm:h-24 lg:h-32" /></div>
       <p class="hero-fade eyebrow mt-8 text-gold-400" style="--d:.5s">Event management · Navi Mumbai</p>
-      <h1 class="text-display mt-5 text-[3rem] sm:text-7xl lg:text-[6.5rem]">
-        <span class="hero-line"><span style="--d:.7s">Turning Dreams</span></span><span class="hero-line"><span class="italic text-gold-400" style="--d:.85s">into Reality</span></span>
+      <h1 class="hero-title text-display mt-5 whitespace-nowrap">
+        <span class="hero-line"><span style="--d:.7s">Turning Dreams</span></span>{" "}<span class="hero-line"><span class="italic text-gold-400" style="--d:.85s">into Reality</span></span>
       </h1>
       <p style="--d:1.15s" class="hero-fade mt-6 font-display text-xl italic text-ivory-muted lg:text-2xl">{site.subline}</p>
       <div class="hero-fade mt-10 flex w-full flex-col gap-4 sm:w-auto sm:flex-row" style="--d:1.3s">
@@ -59,7 +59,7 @@ const pillars = [
       </div>
     </div>
 
-    <a href="#intro" class="absolute bottom-20 lg:bottom-28 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.6875rem] uppercase tracking-[0.2em] text-ivory-muted hover:text-gold-400 sm:flex">
+    <a href="#intro" class="absolute bottom-12 left-8 hidden min-h-11 items-center gap-2 text-[0.6875rem] uppercase tracking-[0.2em] text-ivory-muted hover:text-gold-400 sm:flex lg:bottom-[5.75rem]">
       Scroll <Icon name="caret-down" size={18} />
     </a>
 
@@ -122,14 +122,27 @@ const pillars = [
   <section class="bg-ivory-100">
     <div class="container-site section">
       <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-        <SectionHeading title="Celebrations of every kind" align="left" />
+        <SectionHeading title="Every function of your wedding" align="left" />
         <a href="/services/" class="btn btn-outline-light shrink-0">All services</a>
       </div>
       <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
-          featured.map((s, i) => (
+          functions.map((s, i) => (
             <li data-reveal>
               <ServiceCard title={s.data.title} summary={s.data.summary} cover={s.data.cover} coverAlt={s.data.coverAlt} href={`/services/${s.id}/`} index={i + 1} />
+            </li>
+          ))
+        }
+      </ul>
+      <h3 class="text-display mt-20 text-3xl text-maroon-600 lg:text-4xl">And every other celebration</h3>
+      <ul class="mt-6 grid border-t border-gold-500/40 sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3">
+        {
+          others.map((s) => (
+            <li class="border-b border-gold-500/40">
+              <a href={`/services/${s.id}/`} class="group flex min-h-20 items-center justify-between gap-4 py-4 font-display text-2xl text-ink transition-colors hover:text-maroon-600">
+                {s.data.title}
+                <Icon name="arrow-up-right" size={22} class="shrink-0 text-gold-700 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
             </li>
           ))
         }
@@ -166,22 +179,7 @@ const pillars = [
     </div>
   </section>
 
-  <!-- CAPABILITIES -->
-  <section class="bg-maroon-900 text-ivory-50">
-    <div class="container-site section">
-      <SectionHeading title="Everything your event needs" tone="dark" />
-      <ul class="mt-14 grid grid-cols-1 border-t border-gold-400/15 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          capabilities.map((c) => (
-            <li class="flex items-center gap-3 border-b border-gold-400/15 py-5 sm:px-4">
-              <span class="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-400" aria-hidden="true" />
-              {c}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
+  <Capabilities />
 
   <!-- GALLERY PREVIEW: asymmetric mosaic -->
   <section class="bg-ivory-50">

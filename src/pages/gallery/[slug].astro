@@ -7,17 +7,16 @@ import CtaBand from "@/components/CtaBand.astro";
 import Icon from "@/components/Icon.astro";
 
 export async function getStaticPaths() {
-  const albums = await getCollection("albums");
+  const albums = (await getCollection("albums")).sort((a, b) => a.data.order - b.data.order);
   return albums.map((a) => ({ params: { slug: a.id }, props: { album: a, all: albums } }));
 }
 const { album, all } = Astro.props;
-const labels = { wedding: "Weddings", corporate: "Corporate", celebration: "Celebrations" } as const;
 
 // Thumbnail + full-size version of each photo, keeping its natural aspect ratio (needed by the lightbox).
 const photos = await Promise.all(
   album.data.photos.map(async (p) => {
     const remote = typeof p.src === "string";
-    const thumb = await getImage({ src: p.src, width: 800, format: "webp", ...(remote ? { inferSize: true } : {}) });
+    const thumb = await getImage({ src: p.src, width: album.data.photos.length === 1 ? 1200 : 800, format: "webp", ...(remote ? { inferSize: true } : {}) });
     const full = await getImage({ src: p.src, width: 2000, format: "webp", ...(remote ? { inferSize: true } : {}) });
     return { alt: p.alt, thumb, full };
   }),
@@ -28,17 +27,16 @@ const next = all[(idx + 1) % all.length]!;
 
 <BaseLayout title={album.data.title} description={`${album.data.title}: photos from an ARSO Events celebration.`}>
   <PageHero
-    eyebrow={labels[album.data.eventType]}
     title={album.data.title}
     intro={album.data.venue}
-    image={album.data.cover}
-    imageAlt={album.data.title}
+    image={album.data.banner ?? album.data.cover}
+    imageAlt=""
     crumbs={[{ label: "Gallery", href: "/gallery/" }, { label: album.data.title }]}
   />
 
   <section class="bg-ivory-50">
     <div class="container-site section">
-      <ul id="album" class="columns-1 gap-4 sm:columns-2 lg:columns-3">
+      <ul id="album" class:list={photos.length === 1 ? "mx-auto max-w-3xl" : "columns-1 gap-4 sm:columns-2 lg:columns-3"}>
         {
           photos.map((p) => (
             <li class="mb-4 break-inside-avoid">

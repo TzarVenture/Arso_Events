@@ -22,8 +22,13 @@ import stageTruss from "@/assets/photos/stage-truss-event.jpg";
 import coupleMehendi from "@/assets/photos/couple-mehendi-portrait.jpg";
 import coupleCanopy from "@/assets/photos/couple-red-floral-canopy.jpg";
 import beachPheras from "@/assets/photos/beach-pheras-pink-florals.jpg";
+import entranceGate from "@/assets/photos/entrance-red-floral-gate.jpg";
+import entranceTunnel from "@/assets/photos/entrance-floral-tunnel.jpg";
+import venueAisle from "@/assets/photos/venue-aisle-ganesha.jpg";
 
 export const photos = {
+  venueAisle,
+  entranceGate, entranceTunnel,
   reception, banquetStage, haldi, whiteGoldStage, whiteGoldAisle, whiteGoldSide, navratri, sunsetMandap,
   pinkArch, velvetEntrance, monogramStage, eveningVenue, velvetWalkway, welcomeBoard, bohoLounge,
   rooftopLounge, bohoFlorals, travelSignage, travelWelcome, stageTruss, coupleMehendi, coupleCanopy, beachPheras,

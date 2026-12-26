@@ -1,0 +1,53 @@
+---
+// "Everything your event needs": four photo-led groups, each with the services ARSO coordinates.
+import Icon from "./Icon.astro";
+import Photo from "./Photo.astro";
+import SectionHeading from "./SectionHeading.astro";
+import { capabilityGroups } from "@/data/site";
+import { photos } from "@/data/photos";
+
+const images = {
+  look: { src: photos.pinkArch, alt: "Pink draped entrance arch with a chandelier and flowers" },
+  atmosphere: { src: photos.monogramStage, alt: "Couple's monogram stage in blue light, framed with white flowers" },
+  guests: { src: photos.rooftopLounge, alt: "Rooftop lounge seating arranged for guests" },
+  day: { src: photos.venueAisle, alt: "Carpeted aisle with guest seating on both sides, leading to the stage" },
+};
+---
+
+<section class="bg-maroon-900 text-ivory-50">
+  <div class="container-site section">
+    <SectionHeading title="Everything your event needs" tone="dark" />
+    <p class="mx-auto mt-6 max-w-[52ch] text-balance text-center text-lg text-ivory-muted">
+      One team looks after the whole event, from the first flower to the last guest.
+    </p>
+    <ul class="mt-14 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+      {
+        capabilityGroups.map((g, i) => (
+          <li class:list={["group", i % 2 === 1 && "lg:mt-16"]} data-reveal>
+            <div class="relative">
+              <div class="zoom-wrap frame-inset overflow-hidden rounded-lg">
+                <Photo src={images[g.key].src} alt={images[g.key].alt} width={480} ratio={4 / 5} class="block w-full" sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" />
+              </div>
+              <span class="absolute -bottom-8 left-6 z-10 inline-flex h-16 w-16 items-center justify-center rounded-sm border border-gold-400/60 bg-maroon-900 text-gold-400">
+                <Icon name={g.icon} size={34} />
+              </span>
+            </div>
+            <h3 class="text-display mt-14 text-[2rem]">{g.title}</h3>
+            <ul class="mt-4 border-t border-gold-400/25">
+              {g.items.map((item) => (
+                <li class="flex items-center gap-3 border-b border-gold-400/15 py-3.5 text-ivory-muted">
+                  <Icon name={item.icon} size={22} class="shrink-0 text-gold-400" />
+                  {item.label}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-16 flex flex-col items-center justify-between gap-6 border-t border-gold-400/25 pt-10 text-center md:flex-row md:text-left lg:mt-20">
+      <p class="font-display text-2xl italic lg:text-[1.75rem]">Already planned, and only need the decor? We do that too.</p>
+      <a href="/services/decor/" class="btn btn-outline-dark shrink-0">See decor and styling</a>
+    </div>
+  </div>
+</section>

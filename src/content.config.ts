@@ -12,26 +12,30 @@ const services = defineCollection({
       summary: z.string(),
       category: z.enum(["wedding", "corporate", "celebration"]),
       cover: imageField(image),
+      // Wide photo for the page banner, when the cover is a portrait that crops badly.
+      banner: imageField(image).optional(),
       coverAlt: z.string(),
       includes: z.array(z.string()),
       order: z.number(),
       featured: z.boolean().default(false),
+      // Albums that really show this kind of event. Left out when ARSO has no photos of it yet.
+      albums: z.array(z.string()).default([]),
     }),
 });
 
-// One album per real event. Placeholder albums are flagged and must be removed before launch.
+// One album per function or kind of event. Real ARSO photos only.
 const albums = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/albums" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      eventType: z.enum(["wedding", "corporate", "celebration"]),
-      date: z.coerce.date().optional(),
+      event: z.enum(["Wedding", "Haldi", "Mehendi", "Sangeet", "Reception", "Decor", "Couples", "Festivals"]),
+      order: z.number(),
       venue: z.string().optional(),
       cover: imageField(image),
+      // Wide photo for the page banner, when the cover is a portrait that crops badly.
+      banner: imageField(image).optional(),
       photos: z.array(z.object({ src: imageField(image), alt: z.string() })),
-      featured: z.boolean().default(false),
-      placeholder: z.boolean().default(false),
     }),
 });
 

@@ -2,10 +2,10 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHero from "@/components/PageHero.astro";
-import SectionHeading from "@/components/SectionHeading.astro";
-import ServiceCard from "@/components/ServiceCard.astro";
+import Photo from "@/components/Photo.astro";
+import Capabilities from "@/components/Capabilities.astro";
+import Icon from "@/components/Icon.astro";
 import CtaBand from "@/components/CtaBand.astro";
-import { capabilities } from "@/data/site";
 import { photos } from "@/data/photos";
 
 const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
@@ -14,10 +14,12 @@ const groups = [
   { key: "corporate", eyebrow: "Corporate", title: "Events for business" },
   { key: "celebration", eyebrow: "Celebrations", title: "Every other reason to celebrate" },
 ] as const;
-let n = 0;
+const byGroup = Object.fromEntries(groups.map((g) => [g.key, services.filter((s) => s.data.category === g.key)])) as Record<(typeof groups)[number]["key"], typeof services>;
+const ordered = groups.flatMap((g) => byGroup[g.key]);
+const order = ordered.map((s) => s.id);
 ---
 
-<BaseLayout title="Services" description="Weddings, pre-wedding functions, receptions, corporate events, birthdays, baby showers and decor by ARSO Events, Navi Mumbai.">
+<BaseLayout title="Services" description="Weddings, engagements, haldi, mehendi, sangeet, receptions, corporate events, birthdays, baby showers and decor by ARSO Events, Navi Mumbai.">
   <PageHero
     title="All types of events, one team"
     intro="Let it be anything, we will be there to make it special and grand for you."
@@ -26,41 +28,73 @@ let n = 0;
     crumbs={[{ label: "Services" }]}
   />
 
-  {
-    groups.map((g, gi) => {
-      const items = services.filter((s) => s.data.category === g.key);
-      return (
-        <section class={gi % 2 === 0 ? "bg-ivory-50" : "bg-ivory-100"}>
-          <div class="container-site section">
-            <SectionHeading title={g.title} align="left" />
-            <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {items.map((s) => (
-                <li data-reveal>
-                  <ServiceCard title={s.data.title} summary={s.data.summary} cover={s.data.cover} coverAlt={s.data.coverAlt} href={`/services/${s.id}/`} index={++n} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      );
-    })
-  }
-
-  <section class="bg-maroon-900 text-ivory-50">
-    <div class="container-site section">
-      <SectionHeading title="Everything your event needs" tone="dark" />
-      <ul class="mt-14 grid grid-cols-1 border-t border-gold-400/15 sm:grid-cols-2 lg:grid-cols-4">
+  <!-- Services as an editorial list. Desktop: hovering or focusing a row shows its photo in the
+       sticky frame on the right. Phones and tablets: each row carries its own thumbnail. -->
+  <section class="bg-ivory-50">
+    <div class="container-site section grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7" data-service-list>
         {
-          capabilities.map((c) => (
-            <li class="flex items-center gap-3 border-b border-gold-400/15 py-5 sm:px-4">
-              <span class="h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-400" aria-hidden="true" />
-              {c}
-            </li>
+          groups.map((g) => (
+            <div class="mb-14 last:mb-0">
+              <h2 class="text-display text-[1.75rem] text-maroon-600 lg:text-[2.25rem]">{g.title}</h2>
+              <ul class="mt-6 border-t border-gold-500/40">
+                {byGroup[g.key].map((s) => (
+                  <li class="border-b border-gold-500/40">
+                    <a
+                      href={`/services/${s.id}/`}
+                      data-preview={order.indexOf(s.id)}
+                      class="service-row group grid grid-cols-[1fr_auto] items-center gap-5 py-6 sm:gap-8 lg:py-7"
+                    >
+                      <span>
+                        <span class="service-row-title text-display block text-[1.75rem] leading-tight text-ink transition-colors duration-300 sm:text-[2.125rem] lg:text-[2.5rem]">{s.data.title}</span>
+                        <span class="mt-2 block max-w-[52ch] text-ink-muted">{s.data.summary}</span>
+                      </span>
+                      <span class="flex items-center gap-4">
+                        <span class="block w-20 overflow-hidden rounded-sm sm:w-28 lg:hidden">
+                          <Photo src={s.data.cover} alt="" width={224} ratio={4 / 5} class="w-full" sizes="112px" />
+                        </span>
+                        <Icon name="arrow-up-right" size={26} class="hidden text-gold-700 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 lg:block" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))
         }
-      </ul>
+      </div>
+
+      <div class="hidden lg:col-span-5 lg:block" aria-hidden="true">
+        <div class="sticky top-28">
+          <div class="frame-inset relative aspect-[4/5] overflow-hidden rounded-lg bg-maroon-800" data-preview-frame>
+            {ordered.map((s, i) => (
+              <div class:list={["service-preview absolute inset-0", i === 0 && "is-active"]} data-preview-item={i}>
+                <Photo src={s.data.cover} alt="" width={640} ratio={4 / 5} class="h-full w-full" sizes="40vw" />
+              </div>
+            ))}
+          </div>
+          <p class="mt-5 font-display text-xl italic text-gold-700" data-preview-caption>{ordered[0]?.data.title}</p>
+        </div>
+      </div>
     </div>
   </section>
 
+  <Capabilities />
+
   <CtaBand title="Have something else in mind?" text="Whatever the occasion, tell us what you are planning and we will design it around you." />
 </BaseLayout>
+
+<script>
+  // Desktop preview: the hovered or focused row's photo crossfades in the sticky frame.
+  const items = document.querySelectorAll<HTMLElement>("[data-preview-item]");
+  const caption = document.querySelector<HTMLElement>("[data-preview-caption]");
+  document.querySelectorAll<HTMLAnchorElement>("[data-preview]").forEach((row) => {
+    const show = () => {
+      const i = row.dataset.preview;
+      items.forEach((el) => el.classList.toggle("is-active", el.dataset.previewItem === i));
+      if (caption) caption.textContent = row.querySelector(".service-row-title")?.textContent ?? "";
+    };
+    row.addEventListener("mouseenter", show);
+    row.addEventListener("focus", show);
+  });
+</script>

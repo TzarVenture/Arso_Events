@@ -17,14 +17,20 @@ const { service, all } = Astro.props;
 const { Content } = await render(service);
 const d = service.data;
 
-const albums = (await getCollection("albums")).filter((a) => a.data.eventType === d.category);
-const photos = albums.flatMap((a) => a.data.photos).slice(0, 6);
+// Only photos of this kind of event: take turns between its albums, up to six.
+const allAlbums = await getCollection("albums");
+const sets = d.albums.map((id) => {
+  const album = allAlbums.find((a) => a.id === id);
+  if (!album) throw new Error(`Unknown album "${id}" in service "${service.id}"`);
+  return album.data.photos;
+});
+const photos = Array.from({ length: 6 }, (_, i) => sets.flatMap((s) => s[i] ?? [])).flat().slice(0, 6);
 const related = all.filter((s) => s.id !== service.id && s.data.category === d.category).slice(0, 3);
 const others = related.length >= 3 ? related : [...related, ...all.filter((s) => s.id !== service.id && !related.includes(s))].slice(0, 3);
 ---
 
 <BaseLayout title={d.title} description={d.summary}>
-  <PageHero title={d.title} intro={d.summary} image={d.cover} imageAlt={d.coverAlt} crumbs={[{ label: "Services", href: "/services/" }, { label: d.title }]} />
+  <PageHero title={d.title} intro={d.summary} image={d.banner ?? d.cover} imageAlt={d.banner ? "" : d.coverAlt} crumbs={[{ label: "Services", href: "/services/" }, { label: d.title }]} />
 
   <section class="bg-ivory-50">
     <div class="container-site section grid gap-14 lg:grid-cols-12">
@@ -60,10 +66,10 @@ const others = related.length >= 3 ? related : [...related, ...all.filter((s) =>
       <section class="bg-ivory-100">
         <div class="container-site section">
           <SectionHeading title="A glimpse of our work" />
-          <ul class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-3">
+          <ul class:list={["mt-12 grid gap-4", photos.length === 1 ? "mx-auto max-w-3xl" : "grid-cols-2 lg:grid-cols-3"]}>
             {photos.map((p) => (
               <li class="overflow-hidden rounded-md">
-                <Photo src={p.src} alt={p.alt} width={560} ratio={1} class="w-full" sizes="(min-width:1024px) 33vw, 50vw" />
+                <Photo src={p.src} alt={p.alt} width={photos.length === 1 ? 960 : 560} ratio={photos.length === 1 ? 4 / 3 : 1} class="w-full" sizes="(min-width:1024px) 33vw, 50vw" />
               </li>
             ))}
           </ul>
