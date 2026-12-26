@@ -58,9 +58,9 @@ const a = contact.address;
         }
         {contact.emails.map((email) => (
           <li>
-            <a href={`mailto:${email}`} class="inline-flex min-h-11 items-center gap-3 break-all hover:text-gold-400">
+            <a href={`mailto:${email}`} class="inline-flex min-h-11 items-center gap-3 hover:text-gold-400">
               <Icon name="envelope" size={20} class="shrink-0 text-gold-400" />
-              {email}
+              <span>{email.split("@")[0]}<wbr />@{email.split("@")[1]}</span>
             </a>
           </li>
         ))}
