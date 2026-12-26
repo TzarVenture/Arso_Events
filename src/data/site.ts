@@ -18,9 +18,10 @@ export const contact = {
   ],
   whatsapp: "919321764749",
   whatsappText: "Hello ARSO Events, I would like to plan an event.",
-  email: "info@arsoevents.com",
-  // Client wrote "@gmai.com"; corrected to gmail.com. Confirm with client before launch.
-  personalEmail: "arjunsureshsoni08@gmail.com",
+  // Shown on the site in this order; the first one is also the default inbox for enquiries.
+  // Add "info@arsoevents.com" at the top once that mailbox exists and receives mail.
+  // Client wrote "@gmai.com"; corrected to gmail.com. Confirm the spelling with the client.
+  emails: ["arjunsureshsoni08@gmail.com"],
   address: {
     locality: "Digha, Airoli",
     city: "Navi Mumbai",

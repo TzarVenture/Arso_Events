@@ -56,18 +56,14 @@ const a = contact.address;
             </li>
           ))
         }
-        <li>
-          <a href={`mailto:${contact.email}`} class="inline-flex min-h-11 items-center gap-3 hover:text-gold-400">
-            <Icon name="envelope" size={20} class="text-gold-400" />
-            {contact.email}
-          </a>
-        </li>
-        <li>
-          <a href={`mailto:${contact.personalEmail}`} class="inline-flex min-h-11 items-center gap-3 break-all hover:text-gold-400">
-            <Icon name="envelope-simple" size={20} class="shrink-0 text-gold-400" />
-            {contact.personalEmail}
-          </a>
-        </li>
+        {contact.emails.map((email) => (
+          <li>
+            <a href={`mailto:${email}`} class="inline-flex min-h-11 items-center gap-3 break-all hover:text-gold-400">
+              <Icon name="envelope" size={20} class="shrink-0 text-gold-400" />
+              {email}
+            </a>
+          </li>
+        ))}
         <li class="flex gap-3">
           <Icon name="map-pin" size={20} class="mt-0.5 shrink-0 text-gold-400" />
           <address class="not-italic">{a.locality},<br />{a.city}, {a.region} {a.postalCode}</address>

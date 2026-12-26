@@ -21,7 +21,7 @@ const jsonLd = {
   name: site.legalName,
   url: site.url,
   telephone: contact.phones[0]?.tel,
-  email: contact.email,
+  email: contact.emails[0],
   address: {
     "@type": "PostalAddress",
     addressLocality: `${contact.address.locality}, ${contact.address.city}`,

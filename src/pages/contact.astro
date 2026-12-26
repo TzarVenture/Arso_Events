@@ -47,12 +47,11 @@ const today = new Date().toISOString().slice(0, 10);
           </li>
           <li class="py-5">
             <span class="eyebrow block text-xs text-ink-muted">Email</span>
-            <a href={`mailto:${contact.email}`} class="mt-1 flex min-h-11 items-center gap-3 text-lg text-ink hover:text-maroon-600">
-              <Icon name="envelope" size={20} class="text-gold-700" /> {contact.email}
-            </a>
-            <a href={`mailto:${contact.personalEmail}`} class="flex min-h-11 items-center gap-3 break-all text-lg text-ink hover:text-maroon-600">
-              <Icon name="envelope-simple" size={20} class="shrink-0 text-gold-700" /> {contact.personalEmail}
-            </a>
+            {contact.emails.map((email) => (
+              <a href={`mailto:${email}`} class="mt-1 flex min-h-11 items-center gap-3 break-all text-lg text-ink hover:text-maroon-600">
+                <Icon name="envelope" size={20} class="shrink-0 text-gold-700" /> {email}
+              </a>
+            ))}
           </li>
           <li class="py-5">
             <span class="eyebrow block text-xs text-ink-muted">Office</span>

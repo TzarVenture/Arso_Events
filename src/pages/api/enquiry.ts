@@ -1,10 +1,11 @@
 import type { APIRoute } from "astro";
 import { enquiryEmailHtml, enquirySchema } from "@/lib/enquiry";
+import { contact } from "@/data/site";
 
 // Runs on the server (Vercel function). Sends the enquiry by email through Resend.
 // Env vars (set in Vercel and in a local .env, see .env.example):
 //   RESEND_API_KEY  - required
-//   ENQUIRY_TO      - default info@arsoevents.com
+//   ENQUIRY_TO      - default: first address in contact.emails (src/data/site.ts)
 //   ENQUIRY_FROM    - a sender on a domain verified in Resend, e.g. "ARSO Events <website@arsoevents.com>"
 export const prerender = false;
 
@@ -42,7 +43,7 @@ export const POST: APIRoute = async ({ request }) => {
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: import.meta.env.ENQUIRY_FROM ?? "ARSO Events Website <onboarding@resend.dev>",
-      to: [import.meta.env.ENQUIRY_TO ?? "info@arsoevents.com"],
+      to: [import.meta.env.ENQUIRY_TO ?? contact.emails[0]!],
       reply_to: e.email || undefined,
       subject: `New enquiry: ${e.eventType} - ${e.name}`,
       html: enquiryEmailHtml(e),
