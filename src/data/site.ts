@@ -20,8 +20,7 @@ export const contact = {
   whatsappText: "Hello ARSO Events, I would like to plan an event.",
   // Shown on the site in this order; the first one is also the default inbox for enquiries.
   // Add "info@arsoevents.com" at the top once that mailbox exists and receives mail.
-  // Client wrote "@gmai.com"; corrected to gmail.com. Confirm the spelling with the client.
-  emails: ["arjunsureshsoni08@gmail.com"],
+  emails: ["arsoevents18@gmail.com"],
   address: {
     locality: "Digha, Airoli",
     city: "Navi Mumbai",
